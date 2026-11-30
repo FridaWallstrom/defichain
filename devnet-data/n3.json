@@ -6,7 +6,7 @@
     "n2": "http://127.0.0.1:28002"
   },
   "coinbase": "0xd068552BFE5f2D908dDdEe081c120535200F8CBF",
-  "mine": true,
+  "mine": false,
   "hashrate": 200000,
   "net": {
     "blocked": null,

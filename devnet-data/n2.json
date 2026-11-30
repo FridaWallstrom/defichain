@@ -6,7 +6,7 @@
     "n3": "http://127.0.0.1:28003"
   },
   "coinbase": "0xbb0b2bd69837EE3562Ea28Fb24e57abF97f7A513",
-  "mine": true,
+  "mine": false,
   "hashrate": 200000,
   "net": {
     "blocked": null,

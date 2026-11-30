@@ -1,0 +1,8 @@
+[llm] 0x2606162526276F4a1bC83090C70cC1d9d10f7c9d, model mock at http://127.0.0.1:28199/v1
+[llm] block 16 (0.3s) hold | mock: hold | []
+[llm] block 20 (0.3s) hold | mock decision #72 | []
+[llm] block 27 (0.3s) hold | mock decision #74 | []
+[llm] block 28 (0.3s) hold | mock decision #76 | []
+[llm] block 32 (0.3s) hold | mock decision #78 | []
+[llm] block 37 (0.3s) [{"action": "buy_weth", "amount_usd": 4245.0}] | mock decision #80 | ['bought with 4245 USD']
+[llm] block 43 (0.3s) [{"action": "buy_weth", "amount_usd": 3883.0}] | mock decision #82 | ['bought with 3883 USD']

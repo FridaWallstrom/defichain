@@ -1,0 +1,137 @@
+[
+  {
+    "t": 0.009740953,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-start",
+    "detail": "me: python3 your_script.py (log results/run-20261128-161747/agent-me.log)"
+  },
+  {
+    "t": 0.026177789,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "me exited early: exit status 2 (see results/run-20261128-161747/agent-me.log)"
+  },
+  {
+    "t": 2.409964794,
+    "block": 11,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 7.631847508,
+    "block": 12,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 10.244506173,
+    "block": 15,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 14.467473112,
+    "block": 16,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 18.488842276,
+    "block": 17,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 22.508136068,
+    "block": 20,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 25.121184921,
+    "block": 21,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 28.135394924,
+    "block": 22,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 34.168565637,
+    "block": 23,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 46.437552385,
+    "block": 25,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 51.063079233,
+    "block": 28,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  }
+]

@@ -1,0 +1,4 @@
+[llm] 0x2606162526276F4a1bC83090C70cC1d9d10f7c9d, model mock at http://127.0.0.1:28199/v1
+[llm] block 19 (0.3s) hold | mock: hold | []
+[llm] block 21 (0.3s) hold | mock: hold | []
+[llm] block 23 (0.3s) hold | mock: hold | []

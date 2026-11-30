@@ -2,15 +2,15 @@
   "config": {
     "chainId": 4242,
     "targetBlockTime": 2,
-    "difficultyBoundDivisor": 16,
-    "minimumDifficulty": 48750,
-    "maxFutureTime": 15,
+    "difficultyBoundDivisor": 2048,
+    "minimumDifficulty": 2048,
+    "maxFutureTime": 3600,
     "gasLimit": 30000000,
     "blockReward": "2000000000000000000"
   },
-  "timestamp": 1794895777,
-  "difficulty": 1560000,
-  "extraData": "defichain devnet",
+  "timestamp": 1795855534,
+  "difficulty": 16384,
+  "extraData": "defichain test",
   "alloc": {
     "0x41E11D2b100724Fc3671942c5600Ac860943a2C1": {
       "balance": "10000000000000000000000"

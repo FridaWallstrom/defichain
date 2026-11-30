@@ -1,6 +1,5 @@
-[n1] 14:09:38.709125 TODO: Handler.SyncOnce is not implemented yet
-[n1] 14:09:38.709195 miner started
-[n1] 14:09:38.709204 node n1 listening on http://127.0.0.1:28001, genesis 09d66a..e4e81a, head 0, 2 peers, mining=true hashrate=200kH/s
-[n1] 14:09:38.709328 TODO: Miner.loop is not implemented yet
-[n1] 14:09:57.003906 shutting down
-[n1] 14:09:57.003934 miner stopped
+[n1] 16:45:34.745432 node n1 listening on http://127.0.0.1:28001, genesis e296b1..b07c9d, head 0, 2 peers, mining=false hashrate=200kH/s
+[n1] 16:45:41.267749 net conditions: blocked=[n2 n3] delay=0s jitter=0s drop=0.00
+[n1] 16:46:34.165181 mined block 1 01669d..463338 (canon, 1 txs, gas 21000)
+[n1] 16:48:42.867561 net conditions: blocked=[] delay=0s jitter=0s drop=0.00
+[n1] 16:48:43.747795 REORG depth 1: 1 01669d..463338 -> 2 b83b1b..689503 (ancestor 0), 1 txs back to the pool

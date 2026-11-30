@@ -1,0 +1,8 @@
+pool before: 500.000000 WETH / 1000000.00 USD (price 2000.00)
+selling 20 WETH
+  formula: dx' = 19.940000, output = 38350.578912951 USD
+  value at start price: 40000.000000 USD
+  average fill: 1917.528946 USD/WETH (4.1236% below the start price)
+  shortfall: 1649.421087 USD = fee 120.000000 + impact 1529.421087
+  on chain: received 38350.578912951 USD (formula error +0.000000000000)
+pool after:  520.000000 WETH / 961649.42 USD (price 1849.33)

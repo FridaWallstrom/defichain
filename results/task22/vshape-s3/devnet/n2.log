@@ -1,0 +1,20 @@
+[n2] 22:09:27.753265 miner started
+[n2] 22:09:27.753294 node n2 listening on http://127.0.0.1:31002, genesis e38793..4c49b0, head 0, 2 peers, mining=true hashrate=200kH/s
+[n2] 22:09:34.692759 mined block 2 f9810e..58c39a (canon, 0 txs, gas 0)
+[n2] 22:09:37.462634 mined block 3 df0ca0..db6452 (canon, 4 txs, gas 233778)
+[n2] 22:09:44.903511 mined block 6 926607..16e1a4 (canon, 17 txs, gas 906656)
+[n2] 22:09:50.151791 mined block 7 4e249f..c0963a (canon, 36 txs, gas 1672668)
+[n2] 22:09:52.742169 mined block 8 889de0..cf51c1 (canon, 4 txs, gas 269617)
+[n2] 22:09:58.506657 mined block 9 ebb9fe..2ee3bb (canon, 4 txs, gas 625713)
+[n2] 22:10:07.036820 mined block 13 8224ee..57692c (canon, 6 txs, gas 339598)
+[n2] 22:10:18.439989 mined block 19 072746..7b9499 (canon, 4 txs, gas 246604)
+[n2] 22:10:19.211037 mined block 21 858953..497a9a (canon, 1 txs, gas 70555)
+[n2] 22:10:43.076880 mined block 28 8f9142..c8d219 (canon, 3 txs, gas 176073)
+[n2] 22:10:44.231531 mined block 29 c7cdfe..65504a (canon, 0 txs, gas 0)
+[n2] 22:10:50.931140 mined block 32 267bbd..47b866 (canon, 5 txs, gas 312399)
+[n2] 22:11:06.970778 mined block 36 9fa668..0228b0 (canon, 7 txs, gas 413444)
+[n2] 22:11:08.533425 mined block 38 f782b0..ddb2fe (canon, 2 txs, gas 136258)
+[n2] 22:11:12.322497 mined block 42 fdc460..0cdac8 (canon, 3 txs, gas 206693)
+[n2] 22:11:16.623828 mined block 43 2dbd00..37ff6c (canon, 5 txs, gas 317171)
+[n2] 22:11:21.662006 miner stopped
+[n2] 22:11:21.664216 shutting down

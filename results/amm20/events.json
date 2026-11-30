@@ -1,0 +1,71 @@
+[
+  {
+    "t": 0.009780574,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-start",
+    "detail": "me: /tmp/opencode/venv/bin/python3 pysdk/examples/amm_cost.py --amount 20 (log results/amm20/agent-me.log)"
+  },
+  {
+    "t": 1.80650959,
+    "block": 12,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 12.04689316,
+    "block": 14,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 15.460239676,
+    "block": 15,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 16.792979179,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "me exited early: \u003cnil\u003e (see results/amm20/agent-me.log)"
+  },
+  {
+    "t": 23.093319632,
+    "block": 18,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 29.923440257,
+    "block": 20,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  }
+]

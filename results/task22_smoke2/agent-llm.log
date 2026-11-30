@@ -1,0 +1,6 @@
+[llm] 0x2606162526276F4a1bC83090C70cC1d9d10f7c9d, model mock at http://127.0.0.1:28199/v1
+[llm] block 15 (0.3s) [{"action": "sell_weth", "amount_weth": 1.795}] | mock decision #2 | ['sold 1.7950 WETH']
+[llm] block 18 (0.3s) [{"action": "deposit", "amount_weth": 0.468}] | mock decision #3 | ['deposited 0.4680 WETH']
+[llm] block 20 (0.3s) [{"action": "deposit", "amount_weth": 2.081}] | mock decision #4 | ['deposited 2.0810 WETH']
+[llm] block 23 (0.3s) [{"action": "withdraw", "amount_weth": 0.483}] | mock decision #5 | ['withdrew 0.4830 WETH']
+[llm] done after 4 LLM calls, net worth 168016

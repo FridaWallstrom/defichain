@@ -1,0 +1,9 @@
+[llm] 0x2606162526276F4a1bC83090C70cC1d9d10f7c9d, model mock at http://127.0.0.1:28199/v1
+[llm] block 19 (0.3s) hold | mock: hold | []
+[llm] block 22 (0.3s) hold | mock decision #60 | []
+[llm] block 26 (0.3s) [{"action": "deposit", "amount_weth": 1.032}] | mock decision #62 | ['deposited 1.0320 WETH']
+[llm] block 30 (0.3s) [{"action": "withdraw", "amount_weth": 0.695}] | mock decision #64 | ['withdrew 0.6950 WETH']
+[llm] block 32 (0.3s) [{"action": "withdraw", "amount_weth": 0.337}] | mock decision #66 | ['withdrew 0.3370 WETH']
+[llm] block 36 (0.3s) [{"action": "deposit", "amount_weth": 2.007}] | mock decision #67 | ['deposited 2.0070 WETH']
+[llm] block 38 (0.3s) [{"action": "deposit", "amount_weth": 2.441}] | mock decision #69 | ['deposited 2.4410 WETH']
+[llm] block 43 (0.3s) hold | mock: hold | []
