@@ -1,0 +1,10 @@
+[n3] 10:20:58.414844 miner started
+[n3] 10:20:58.414875 node n3 listening on http://127.0.0.1:25689, genesis bcc5fd..024cf2, head 0, 2 peers, mining=true hashrate=200kH/s
+[n3] 10:21:06.518154 mined block 1 3859ca..380710 (canon, 6 txs, gas 3356104)
+[n3] 10:21:07.003179 REORG depth 1: 1 3859ca..380710 -> 2 ece531..656a6c (ancestor 0), 0 txs back to the pool
+[n3] 10:21:16.501310 mined block 6 b19edd..09f904 (canon, 0 txs, gas 0)
+[n3] 10:21:17.691636 mined block 7 70ed98..cc4352 (canon, 19 txs, gas 1013296)
+[n3] 10:21:42.888867 mined block 15 1996af..45e454 (canon, 9 txs, gas 561106)
+[n3] 10:22:01.861757 mined block 21 8a4d16..933fee (canon, 5 txs, gas 365096)
+[n3] 10:22:09.357189 miner stopped
+[n3] 10:22:09.359616 shutting down

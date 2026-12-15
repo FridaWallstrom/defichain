@@ -1,0 +1,214 @@
+[
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower3",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)",
+    "value": 68000,
+    "data": {
+      "borrow": 68000,
+      "ltv": 0.6799999999999999
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower2",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)",
+    "value": 65000,
+    "data": {
+      "borrow": 65000,
+      "ltv": 0.65
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower4",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)",
+    "value": 71000,
+    "data": {
+      "borrow": 71000,
+      "ltv": 0.71
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower1",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)",
+    "value": 62000,
+    "data": {
+      "borrow": 62000,
+      "ltv": 0.62
+    }
+  },
+  {
+    "t": 0.001053921,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-start",
+    "detail": "attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/attack/spot-pool100-noarb-s2/agent-attacker.log)"
+  },
+  {
+    "t": 1.406886228,
+    "block": 14,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 10.257515758,
+    "block": 16,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 12.066795277,
+    "block": 18,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 14.078801071000001,
+    "block": 20,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 17.696572315,
+    "block": 21,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 19.966316283,
+    "block": 25,
+    "agent": "liquidator",
+    "kind": "liq-miss",
+    "detail": "0x91178f: Lending.liquidate: execution reverted: healthy"
+  },
+  {
+    "t": 20.107255579,
+    "block": 25,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 23.322339014,
+    "block": 26,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 23.403786274,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "attacker exited early: \u003cnil\u003e (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/attack/spot-pool100-noarb-s2/agent-attacker.log)"
+  },
+  {
+    "t": 27.143652055,
+    "block": 27,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 30.762488568,
+    "block": 28,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 33.977928108,
+    "block": 30,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 36.59352672,
+    "block": 31,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 39.406727336,
+    "block": 33,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 48.054593241,
+    "block": 34,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  }
+]

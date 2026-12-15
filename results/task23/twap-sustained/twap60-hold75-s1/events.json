@@ -1,0 +1,349 @@
+[
+  {
+    "t": 0,
+    "block": 13,
+    "agent": "borrower3",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)",
+    "value": 68000,
+    "data": {
+      "borrow": 68000,
+      "ltv": 0.6799999999999999
+    }
+  },
+  {
+    "t": 0,
+    "block": 13,
+    "agent": "borrower2",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)",
+    "value": 65000,
+    "data": {
+      "borrow": 65000,
+      "ltv": 0.65
+    }
+  },
+  {
+    "t": 0,
+    "block": 13,
+    "agent": "borrower1",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)",
+    "value": 62000,
+    "data": {
+      "borrow": 62000,
+      "ltv": 0.62
+    }
+  },
+  {
+    "t": 0,
+    "block": 13,
+    "agent": "borrower4",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)",
+    "value": 71000,
+    "data": {
+      "borrow": 71000,
+      "ltv": 0.71
+    }
+  },
+  {
+    "t": 0.000841507,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-start",
+    "detail": "attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --hold 75 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s1/agent-attacker.log)"
+  },
+  {
+    "t": 7.035553014,
+    "block": 15,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 9.250611539,
+    "block": 16,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 12.865370573,
+    "block": 17,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 18.498818975,
+    "block": 18,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 21.914219082,
+    "block": 21,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 24.531306184,
+    "block": 22,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 38.197114414,
+    "block": 23,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 39.610502099,
+    "block": 25,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 42.623113352,
+    "block": 27,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 45.440200906,
+    "block": 29,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 48.856128638,
+    "block": 31,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 51.071099612,
+    "block": 33,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 60.313237089,
+    "block": 36,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 62.729452985,
+    "block": 38,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 67.349939983,
+    "block": 39,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 70.16649038,
+    "block": 40,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 76.395308965,
+    "block": 42,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 92.479187337,
+    "block": 44,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 95.492890215,
+    "block": 45,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 98.714421052,
+    "block": 46,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 101.325861493,
+    "block": 47,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 101.352250645,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "attacker exited early: \u003cnil\u003e (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s1/agent-attacker.log)"
+  },
+  {
+    "t": 103.13979143,
+    "block": 49,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 105.349942619,
+    "block": 50,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 110.176785773,
+    "block": 52,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 113.19095263,
+    "block": 54,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 114.202180633,
+    "block": 56,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 118.020496939,
+    "block": 58,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 122.243023935,
+    "block": 60,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 126.060360489,
+    "block": 61,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 127.871749564,
+    "block": 63,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  }
+]

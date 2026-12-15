@@ -1,0 +1,231 @@
+22:47:44 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-slow-crash/twap-slow-s3/devnet
+22:47:54 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+22:48:11 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+22:48:11 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+22:48:11 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+22:48:11 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+22:48:11 setup done: 10 agents funded
+22:48:15 oracle      price         feed -> 1989.03 (truth now 2010.73)
+22:48:15 arb         arbitrage     sell WETH, pool 2000.00 vs ref 1983.03 (gap -0.85%), pnl -10.75
+22:48:15 noise1      swap          buy WETH ~11077 USD at pool 2000.00
+22:48:15 noise3      swap          sell WETH ~7610 USD at pool 2000.00
+22:48:16 oracle      twap          AMM spot observation recorded
+22:48:21 oracle      price         feed -> 2010.90 (truth now 1989.95)
+22:48:21 noise3      swap          buy WETH ~8753 USD at pool 2043.03
+22:48:21 arb         arbitrage     sell WETH, pool 2043.03 vs ref 2019.69 (gap -1.14%), pnl +19.96
+22:48:31 noise2      swap          buy WETH ~6753 USD at pool 2199.17
+22:48:31 noise3      swap          buy WETH ~10372 USD at pool 2199.17
+22:48:31 oracle      twap          AMM spot observation recorded
+22:48:31 arb         arbitrage     sell WETH, pool 2199.17 vs ref 1991.31 (gap -9.45%), pnl +639.99
+22:48:37 noise3      swap          buy WETH ~12727 USD at pool 2347.36
+22:48:37 noise1      swap          buy WETH ~14635 USD at pool 2347.36
+22:48:37 arb         arbitrage     sell WETH, pool 2347.36 vs ref 1953.59 (gap -16.78%), pnl +2612.11
+22:48:37 oracle      price         feed -> 1949.03 (truth now 1841.41)
+22:48:43 noise3      swap          buy WETH ~7264 USD at pool 2531.17
+22:48:43 oracle      twap          AMM spot observation recorded
+22:48:43 arb         arbitrage     sell WETH, pool 2531.17 vs ref 1830.15 (gap -27.70%), pnl +6128.32
+22:48:45 arb         arbitrage     sell WETH, pool 1972.27 vs ref 1754.70 (gap -11.03%), pnl +722.93
+22:48:47 oracle      price         feed -> 1749.17 (truth now 1715.03)
+22:48:50 noise1      swap          buy WETH ~5206 USD at pool 1755.00
+22:48:50 oracle      twap          AMM spot observation recorded
+22:48:50 noise3      swap          sell WETH ~13056 USD at pool 1755.00
+22:48:50 arb         arbitrage     sell WETH, pool 1755.00 vs ref 1723.86 (gap -1.77%), pnl +68.07
+22:48:51 noise2      swap          buy WETH ~11287 USD at pool 1755.00
+22:48:53 arb         arbitrage     sell WETH, pool 1780.84 vs ref 1653.73 (gap -7.14%), pnl +301.96
+22:48:53 oracle      price         feed -> 1648.32 (truth now 1635.71)
+22:48:58 noise1      swap          buy WETH ~3295 USD at pool 1653.91
+22:48:58 oracle      twap          AMM spot observation recorded
+22:48:59 noise3      swap          buy WETH ~6285 USD at pool 1653.91
+22:48:59 arb         arbitrage     sell WETH, pool 1653.91 vs ref 1622.20 (gap -1.92%), pnl +196.58
+22:48:59 noise2      swap          sell WETH ~10942 USD at pool 1653.91
+22:49:03 oracle      price         feed -> 1561.35 (truth now 1508.86)
+22:49:03 noise2      swap          buy WETH ~3567 USD at pool 1598.02
+22:49:03 arb         arbitrage     sell WETH, pool 1598.02 vs ref 1564.38 (gap -2.11%), pnl +80.95
+22:49:05 oracle      twap          AMM spot observation recorded
+22:49:05 arb         arbitrage     sell WETH, pool 1627.96 vs ref 1494.29 (gap -8.21%), pnl +830.57
+22:49:05 noise3      swap          buy WETH ~5077 USD at pool 1627.96
+22:49:16 noise3      swap          buy WETH ~12965 USD at pool 1575.79
+22:49:16 noise1      swap          sell WETH ~5927 USD at pool 1575.79
+22:49:16 arb         arbitrage     sell WETH, pool 1575.79 vs ref 1458.82 (gap -7.42%), pnl +289.32
+22:49:16 oracle      price         feed -> 1457.58 (truth now 1352.51)
+22:49:18 oracle      twap          AMM spot observation recorded
+22:49:18 arb         arbitrage     sell WETH, pool 1592.09 vs ref 1346.58 (gap -15.42%), pnl +1044.44
+22:49:19 liquidator  liq-skip      0x91178f: unprofitable (oracle 1717, truth 1346)
+22:49:19 noise1      swap          buy WETH ~8869 USD at pool 1346.90
+22:49:19 liquidator  liq-skip      0x91178f: unprofitable (oracle 1705, truth 1348)
+22:49:20 liquidator  liq-skip      0x91178f: unprofitable (oracle 1705, truth 1345)
+22:49:21 liquidator  liq-skip      0x91178f: unprofitable (oracle 1705, truth 1347)
+22:49:22 liquidator  liq-skip      0x91178f: unprofitable (oracle 1705, truth 1353)
+22:49:22 liquidator  liq-skip      0x91178f: unprofitable (oracle 1705, truth 1344)
+22:49:23 oracle      price         feed -> 1348.17 (truth now 1351.43)
+22:49:23 noise2      swap          sell WETH ~5549 USD at pool 1495.86
+22:49:23 arb         arbitrage     sell WETH, pool 1495.86 vs ref 1343.16 (gap -10.21%), pnl +397.40
+22:49:23 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1694, truth 1351)
+22:49:23 liquidator  liq-skip      0x91178f: unprofitable (oracle 1694, truth 1351)
+22:49:23 noise3      swap          buy WETH ~8385 USD at pool 1495.86
+22:49:24 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1670, truth 1350)
+22:49:24 liquidator  liq-skip      0x91178f: unprofitable (oracle 1670, truth 1350)
+22:49:24 oracle      twap          AMM spot observation recorded
+22:49:24 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1659, truth 1356)
+22:49:24 liquidator  liq-skip      0x91178f: unprofitable (oracle 1659, truth 1356)
+22:49:25 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1659, truth 1351)
+22:49:25 liquidator  liq-skip      0x91178f: unprofitable (oracle 1659, truth 1351)
+22:49:26 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1659, truth 1345)
+22:49:26 liquidator  liq-skip      0x91178f: unprofitable (oracle 1659, truth 1345)
+22:49:27 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1659, truth 1347)
+22:49:27 liquidator  liq-skip      0x91178f: unprofitable (oracle 1659, truth 1347)
+22:49:27 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1659, truth 1338)
+22:49:27 liquidator  liq-skip      0x91178f: unprofitable (oracle 1659, truth 1338)
+22:49:28 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1596, truth 1331)
+22:49:28 liquidator  liq-skip      0x91178f: unprofitable (oracle 1596, truth 1331)
+22:49:28 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1596, truth 1331)
+22:49:28 noise1      swap          buy WETH ~7955 USD at pool 1393.66
+22:49:28 oracle      price         feed -> 1352.57 (truth now 1331.15)
+22:49:28 arb         arbitrage     sell WETH, pool 1393.66 vs ref 1350.45 (gap -3.10%), pnl +69.90
+22:49:29 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1587, truth 1331)
+22:49:29 liquidator  liq-skip      0x91178f: unprofitable (oracle 1587, truth 1336)
+22:49:29 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1587, truth 1336)
+22:49:29 oracle      twap          AMM spot observation recorded
+22:49:29 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1578, truth 1339)
+22:49:29 liquidator  liq-skip      0x91178f: unprofitable (oracle 1578, truth 1339)
+22:49:29 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1578, truth 1339)
+22:49:30 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1573, truth 1342)
+22:49:30 liquidator  liq-skip      0x91178f: unprofitable (oracle 1573, truth 1342)
+22:49:30 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1573, truth 1342)
+22:49:30 arb         arbitrage     sell WETH, pool 1483.89 vs ref 1335.68 (gap -9.99%), pnl +388.60
+22:49:31 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1567, truth 1343)
+22:49:31 oracle      price         feed -> 1340.86 (truth now 1343.10)
+22:49:31 liquidator  liq-skip      0x91178f: unprofitable (oracle 1567, truth 1343)
+22:49:31 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1567, truth 1343)
+22:49:31 noise2      swap          buy WETH ~3877 USD at pool 1483.89
+22:49:32 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1567, truth 1343)
+22:49:32 liquidator  liq-skip      0x91178f: unprofitable (oracle 1567, truth 1343)
+22:49:32 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1567, truth 1343)
+22:49:32 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1567, truth 1345)
+22:49:32 liquidator  liq-skip      0x91178f: unprofitable (oracle 1567, truth 1345)
+22:49:32 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1567, truth 1345)
+22:49:33 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1567, truth 1348)
+22:49:33 liquidator  liq-skip      0x91178f: unprofitable (oracle 1567, truth 1348)
+22:49:33 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1567, truth 1348)
+22:49:33 oracle      twap          AMM spot observation recorded
+22:49:33 arb         arbitrage     sell WETH, pool 1399.75 vs ref 1343.10 (gap -4.05%), pnl +49.50
+22:49:34 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1561, truth 1344)
+22:49:34 liquidator  liq-skip      0x91178f: unprofitable (oracle 1561, truth 1344)
+22:49:34 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1561, truth 1344)
+22:49:34 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1561, truth 1347)
+22:49:34 liquidator  liq-skip      0x91178f: unprofitable (oracle 1561, truth 1347)
+22:49:34 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1561, truth 1347)
+22:49:35 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1561, truth 1341)
+22:49:35 liquidator  liq-skip      0x91178f: unprofitable (oracle 1561, truth 1341)
+22:49:35 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1561, truth 1341)
+22:49:36 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1561, truth 1340)
+22:49:36 liquidator  liq-skip      0x91178f: unprofitable (oracle 1561, truth 1340)
+22:49:36 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1561, truth 1340)
+22:49:36 oracle      price         feed -> 1351.13 (truth now 1342.71)
+22:49:36 noise2      swap          sell WETH ~6287 USD at pool 1343.18
+22:49:37 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1537, truth 1341)
+22:49:37 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1537, truth 1341)
+22:49:37 liquidator  liq-skip      0x91178f: unprofitable (oracle 1537, truth 1341)
+22:49:37 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1341)
+22:49:37 noise1      swap          buy WETH ~6407 USD at pool 1343.18
+22:49:37 oracle      twap          AMM spot observation recorded
+22:49:37 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1335)
+22:49:37 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1335)
+22:49:37 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1335)
+22:49:37 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1335)
+22:49:38 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1335)
+22:49:38 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1335)
+22:49:38 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1335)
+22:49:38 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1335)
+22:49:39 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1333)
+22:49:39 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1333)
+22:49:39 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1333)
+22:49:39 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1333)
+22:49:40 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1334)
+22:49:40 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1334)
+22:49:40 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1334)
+22:49:40 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1334)
+22:49:40 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1330)
+22:49:40 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1330)
+22:49:40 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1330)
+22:49:40 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1330)
+22:49:41 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1331)
+22:49:41 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1331)
+22:49:41 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1331)
+22:49:41 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1331)
+22:49:42 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1331)
+22:49:42 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1331)
+22:49:42 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1331)
+22:49:42 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1331)
+22:49:42 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1324)
+22:49:42 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1324)
+22:49:42 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1324)
+22:49:42 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1324)
+22:49:43 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1324)
+22:49:43 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1324)
+22:49:43 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1324)
+22:49:43 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1324)
+22:49:44 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1529, truth 1328)
+22:49:44 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1529, truth 1328)
+22:49:44 liquidator  liq-skip      0x91178f: unprofitable (oracle 1529, truth 1328)
+22:49:44 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1529, truth 1328)
+22:49:44 oracle      price         feed -> 1335.15 (truth now 1327.64)
+22:49:44 noise3      swap          sell WETH ~6374 USD at pool 1348.90
+22:49:44 arb         arbitrage     sell WETH, pool 1348.90 vs ref 1335.79 (gap -0.97%), pnl +7.96
+22:49:45 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1473, truth 1325)
+22:49:45 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1473, truth 1325)
+22:49:45 liquidator  liq-skip      0x91178f: unprofitable (oracle 1473, truth 1325)
+22:49:45 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1473, truth 1325)
+22:49:45 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1473, truth 1319)
+22:49:45 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1473, truth 1319)
+22:49:45 liquidator  liq-skip      0x91178f: unprofitable (oracle 1473, truth 1319)
+22:49:45 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1473, truth 1319)
+22:49:46 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1473, truth 1328)
+22:49:46 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1473, truth 1328)
+22:49:46 liquidator  liq-skip      0x91178f: unprofitable (oracle 1473, truth 1328)
+22:49:46 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1473, truth 1328)
+22:49:47 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1473, truth 1338)
+22:49:47 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1473, truth 1338)
+22:49:47 liquidator  liq-skip      0x91178f: unprofitable (oracle 1473, truth 1338)
+22:49:47 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1473, truth 1338)
+22:49:47 oracle      twap          AMM spot observation recorded
+22:49:47 arb         arbitrage     buy WETH, pool 1238.70 vs ref 1323.99 (gap +6.89%), pnl +197.70
+22:49:47 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1445, truth 1336)
+22:49:48 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1445, truth 1336)
+22:49:48 liquidator  liq-skip      0x91178f: unprofitable (oracle 1445, truth 1336)
+22:49:48 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1445, truth 1336)
+22:49:48 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1445, truth 1333)
+22:49:48 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1445, truth 1333)
+22:49:48 liquidator  liq-skip      0x91178f: unprofitable (oracle 1445, truth 1329)
+22:49:48 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1445, truth 1329)
+22:49:49 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1445, truth 1332)
+22:49:49 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1445, truth 1332)
+22:49:49 liquidator  liq-skip      0x91178f: unprofitable (oracle 1445, truth 1332)
+22:49:49 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1445, truth 1332)
+22:49:50 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1445, truth 1328)
+22:49:50 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1445, truth 1328)
+22:49:50 liquidator  liq-skip      0x91178f: unprofitable (oracle 1445, truth 1328)
+22:49:50 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1445, truth 1328)
+22:49:50 liquidator  liq-skip      0xDb2C21: unprofitable (oracle 1445, truth 1323)
+22:49:50 liquidator  liq-skip      0x5e9FfF: unprofitable (oracle 1445, truth 1323)
+22:49:50 liquidator  liq-skip      0x91178f: unprofitable (oracle 1445, truth 1323)
+22:49:50 liquidator  liq-skip      0xcb217D: unprofitable (oracle 1445, truth 1323)
+
+==================== report ====================
+height 49, nodes agree: true, longest wait for a block 10s, reorgs 0 (deepest 0 blocks)
+truth 1320.10  oracle 1335.15  pool 1323.86  (max oracle lag 15.3%)
+lending: debt 266025, bad debt 7003 (max 6701), insolvent positions 2
+liquidations 0 (wrongful 0, skipped unprofitable 136), repaid 0, penalty 0
+drawdown: exchange 33.8%, fundamental 33.8% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+arb                 1200000    1010066   -189934   -203970    +14036    0        0  
+liquidator           600000     600000        +0        +0        +0    0        0  
+noise1               400000     320311    -79689    -67990    -11699    0        0  
+noise2               400000     327561    -72439    -67990     -4449    0        0  
+noise3               400000     318857    -81143    -67990    -13153    0        0  
+borrower1            100000      65999    -34001    -33995        -6    0        0  
+borrower2            100000      65999    -34001    -33995        -6    0        0  
+borrower3            100000      65999    -34001    -33995        -6    0        0  
+borrower4            100000      65998    -34002    -33995        -7    0        0  
+22:49:51 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-slow-crash/twap-slow-s3 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-slow-crash/twap-slow-s3)

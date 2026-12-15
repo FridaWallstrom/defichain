@@ -1,0 +1,67 @@
+{
+  "config": {
+    "chainId": 4242,
+    "targetBlockTime": 2,
+    "difficultyBoundDivisor": 16,
+    "minimumDifficulty": 48750,
+    "maxFutureTime": 15,
+    "gasLimit": 30000000,
+    "blockReward": "2000000000000000000"
+  },
+  "timestamp": 1796957301,
+  "difficulty": 1560000,
+  "extraData": "defichain devnet",
+  "alloc": {
+    "0x41E11D2b100724Fc3671942c5600Ac860943a2C1": {
+      "balance": "1000000000000000000000"
+    },
+    "0x5e9FfF3E18B6F58D349962d32202D3fE1270adDA": {
+      "balance": "1000000000000000000000"
+    },
+    "0x691D14eE2C41a85548ceB5656BdB83129e10fA27": {
+      "balance": "1000000000000000000000"
+    },
+    "0x78F6E3654B4BF54b6c8251774fB4Ed922e48A06c": {
+      "balance": "10000000000000000000000"
+    },
+    "0x7e8b184EBEceF1621155c670cBd69e4593778108": {
+      "balance": "10000000000000000000000"
+    },
+    "0x91178ffF86024479E305Fb6EdDEE2D0eB2ec7895": {
+      "balance": "1000000000000000000000"
+    },
+    "0x9275F0A6252b47E2507F36F2169fa31FE3EaeE4a": {
+      "balance": "1000000000000000000000"
+    },
+    "0xD1aFb84C1e82B526BaDe8168D539539f79995f83": {
+      "balance": "10000000000000000000000"
+    },
+    "0xD30d566d2c014c39aA8C026F5e3C466CF2C2DFE0": {
+      "balance": "1000000000000000000000"
+    },
+    "0xDb2C217A9378f454aea67151aA448570500900CE": {
+      "balance": "1000000000000000000000"
+    },
+    "0xEb360E2A319f70311041B42f62fbC8147B338F37": {
+      "balance": "1000000000000000000000"
+    },
+    "0xFbE0e61c85d74431b4dE5794D49b5B8953ECdE62": {
+      "balance": "1000000000000000000000"
+    },
+    "0xaf46011909C8480972eD90793b2FcDfb91223D6a": {
+      "balance": "10000000000000000000000"
+    },
+    "0xb4e6da1Cd324358Da7bC23DBc543D2Ec7015C848": {
+      "balance": "10000000000000000000000"
+    },
+    "0xcB58D23b935e3e59323A5e0810395e2EfD80239f": {
+      "balance": "1000000000000000000000"
+    },
+    "0xcb217D6D83fc5E0B4002e0B31E05DCb8F497C3A6": {
+      "balance": "1000000000000000000000"
+    },
+    "0xf5EF4180d05541247f46A812384C9d8ceaA8A496": {
+      "balance": "1000000000000000000000"
+    }
+  }
+}

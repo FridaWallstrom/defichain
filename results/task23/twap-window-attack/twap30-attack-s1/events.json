@@ -1,0 +1,189 @@
+[
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower3",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)",
+    "value": 68000,
+    "data": {
+      "borrow": 68000,
+      "ltv": 0.6799999999999999
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower4",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)",
+    "value": 71000,
+    "data": {
+      "borrow": 71000,
+      "ltv": 0.71
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower1",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)",
+    "value": 62000,
+    "data": {
+      "borrow": 62000,
+      "ltv": 0.62
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower2",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)",
+    "value": 65000,
+    "data": {
+      "borrow": 65000,
+      "ltv": 0.65
+    }
+  },
+  {
+    "t": 0.000769172,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-start",
+    "detail": "attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap30-attack-s1/agent-attacker.log)"
+  },
+  {
+    "t": 3.01039078,
+    "block": 14,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 10.848833009,
+    "block": 15,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 15.469017595,
+    "block": 17,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 16.481532603,
+    "block": 19,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 19.69503202,
+    "block": 20,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 28.552107833,
+    "block": 22,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 28.638885174,
+    "block": 22,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1739.53 vs ref 2000.00 (gap +14.97%), pnl -891.34",
+    "value": -891.3428623075597,
+    "data": {
+      "gap": 0.14973613650702478,
+      "hedgePrice": 2000,
+      "pnl": -891.3428623075597,
+      "usd": -13479.00313800003,
+      "weth": 6.293830137846157
+    }
+  },
+  {
+    "t": 28.645665233,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "attacker exited early: \u003cnil\u003e (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap30-attack-s1/agent-attacker.log)"
+  },
+  {
+    "t": 35.385099174,
+    "block": 24,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "sell WETH, pool 2279.04 vs ref 2000.00 (gap -12.24%), pnl +815.52",
+    "value": 815.5199231985025,
+    "data": {
+      "gap": -0.12243755918176778,
+      "hedgePrice": 2000,
+      "pnl": 815.5199231985025,
+      "usd": 13462.675923198578,
+      "weth": -6.323577999999998
+    }
+  },
+  {
+    "t": 35.386634283,
+    "block": 24,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 37.802817621,
+    "block": 25,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 42.622692955,
+    "block": 27,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 44.23717001,
+    "block": 29,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  }
+]

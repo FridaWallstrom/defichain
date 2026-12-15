@@ -68,6 +68,8 @@ type config struct {
 	Managed        bool          `json:"managed"`
 	ManagedLTV     float64       `json:"managedLTV"`
 	SpotOracle     bool          `json:"spotOracle"`
+	TWAPOracle     bool          `json:"twapOracle"`
+	TWAPWindow     time.Duration `json:"twapWindow"`
 	NoArb          bool          `json:"noArb"`
 	Agents         []string      `json:"agents"` // external agents: "name=command line"
 	AgentUSD       float64       `json:"agentUSD"`
@@ -120,6 +122,8 @@ func main() {
 	flag.BoolVar(&c.Managed, "managed", false, "add three identical leveraged longs: passive, rule-based and LLM risk manager")
 	flag.Float64Var(&c.ManagedLTV, "managed-ltv", 0.68, "LTV of the managed positions")
 	flag.BoolVar(&c.SpotOracle, "spot-oracle", false, "lending uses the AMM spot price as its oracle")
+	flag.BoolVar(&c.TWAPOracle, "twap-oracle", false, "lending uses a TWAP of the AMM price as its oracle (defense)")
+	flag.DurationVar(&c.TWAPWindow, "twap-window", 30*time.Second, "TWAP averaging window (with -twap-oracle)")
 	flag.Var(&agents, "agent", `external agent "name=command args..." (repeatable); see docs/AGENTS.md`)
 	flag.Float64Var(&c.AgentUSD, "agent-usd", 100_000, "USD each external agent starts with")
 	flag.Float64Var(&c.AgentWETH, "agent-weth", 50, "WETH each external agent starts with")
@@ -174,7 +178,8 @@ func run(c config) error {
 
 	deployer := client.NewFromName("deployer", d.URLs()...)
 	market, err := agent.Setup(ctx, deployer, agent.SetupParams{
-		Price: c.Price, PoolWETH: c.PoolWETH, LendingUSD: 3_000_000, InterestPerS: big.NewInt(1e12), UseSpotOracle: c.SpotOracle,
+		Price: c.Price, PoolWETH: c.PoolWETH, LendingUSD: 3_000_000, InterestPerS: big.NewInt(1e12),
+		UseSpotOracle: c.SpotOracle, UseTWAPOracle: c.TWAPOracle, TWAPWindow: uint64(c.TWAPWindow.Seconds()),
 	})
 	if err != nil {
 		return fmt.Errorf("deploy market: %w", err)

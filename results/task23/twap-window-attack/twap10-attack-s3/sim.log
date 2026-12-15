@@ -1,0 +1,41 @@
+22:27:46 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap10-attack-s3/devnet
+22:28:02 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+22:28:17 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+22:28:17 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+22:28:17 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+22:28:17 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+22:28:17 setup done: 8 agents funded
+22:28:17 *** agent-start: attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap10-attack-s3/agent-attacker.log)
+22:28:21 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:28:27 oracle      twap          AMM spot observation recorded
+22:28:31 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:28:32 oracle      twap          AMM spot observation recorded
+22:28:34 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:28:35 oracle      twap          AMM spot observation recorded
+22:28:38 arb         arbitrage     buy WETH, pool 1739.53 vs ref 2000.00 (gap +14.97%), pnl -891.34
+22:28:38 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:28:38 *** agent-exit: attacker exited early: <nil> (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap10-attack-s3/agent-attacker.log)
+22:28:50 arb         arbitrage     sell WETH, pool 2279.04 vs ref 2000.00 (gap -12.24%), pnl +815.52
+22:28:50 oracle      twap          AMM spot observation recorded
+22:28:56 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:28:56 liquidator  liq-miss      0x91178f: Lending.liquidate: execution reverted: healthy
+22:28:58 oracle      twap          AMM spot observation recorded
+22:29:03 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:29:04 oracle      twap          AMM spot observation recorded
+
+==================== report ====================
+height 33, nodes agree: true, longest wait for a block 12s, reorgs 0 (deepest 0 blocks)
+truth 2000.00  oracle 2000.00  pool 2000.38  (max oracle lag 0.0%)
+lending: debt 266013, bad debt 0 (max 0), insolvent positions 0
+liquidations 0 (wrongful 0, skipped unprofitable 0), repaid 0, penalty 0
+drawdown: exchange 0.0%, fundamental 0.0% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+arb                 1200000    1199924       -76        +0       -76    0        0  
+liquidator           600000     600000        +0        +0        +0    0        0  
+borrower1            100000      99997        -3        +0        -3    0        0  
+borrower2            100000      99997        -3        +0        -3    0        0  
+borrower3            100000      99997        -3        +0        -3    0        0  
+borrower4            100000      99997        -3        +0        -3    0        0  
+attacker/external    1100000    1099919       -81        +0       -81    0        0  1/2/0/0/0
+22:29:07 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap10-attack-s3 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-attack/twap10-attack-s3)

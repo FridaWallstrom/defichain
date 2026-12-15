@@ -1,0 +1,34 @@
+10:06:41 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense/twap-control-s1/devnet
+10:06:52 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+10:07:23 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+10:07:23 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+10:07:23 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+10:07:23 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+10:07:23 setup done: 7 agents funded
+10:07:24 oracle      price         feed -> 2000.00 (truth now 2000.00)
+10:07:27 oracle      twap          AMM spot observation recorded
+10:07:29 oracle      price         feed -> 2000.00 (truth now 2000.00)
+10:07:31 oracle      twap          AMM spot observation recorded
+10:07:36 oracle      price         feed -> 2000.00 (truth now 2000.00)
+10:07:41 oracle      twap          AMM spot observation recorded
+10:07:44 oracle      price         feed -> 2000.00 (truth now 2000.00)
+10:07:46 oracle      twap          AMM spot observation recorded
+10:07:50 oracle      price         feed -> 2000.00 (truth now 2000.00)
+10:07:53 oracle      twap          AMM spot observation recorded
+10:07:59 oracle      price         feed -> 2000.00 (truth now 2000.00)
+
+==================== report ====================
+height 30, nodes agree: true, longest wait for a block 5s, reorgs 0 (deepest 0 blocks)
+truth 2000.00  oracle 2000.00  pool 2000.00  (max oracle lag 0.0%)
+lending: debt 266010, bad debt 0 (max 0), insolvent positions 0
+liquidations 0 (wrongful 0, skipped unprofitable 0), repaid 0, penalty 0
+drawdown: exchange 0.0%, fundamental 0.0% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+arb                 1200000    1200000        +0        +0        +0    0        0  
+liquidator           600000     600000        +0        +0        +0    0        0  
+borrower1            100000      99998        -2        +0        -2    0        0  
+borrower2            100000      99998        -2        +0        -2    0        0  
+borrower3            100000      99997        -3        +0        -3    0        0  
+borrower4            100000      99997        -3        +0        -3    0        0  
+10:08:03 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense/twap-control-s1 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense/twap-control-s1)

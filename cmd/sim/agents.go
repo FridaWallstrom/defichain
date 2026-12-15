@@ -80,9 +80,10 @@ func plannedAgents(c config) []string {
 	if !c.NoArb {
 		out = append(out, "arb")
 	}
-	if c.Liquidators <= 1 {
+	switch {
+	case c.Liquidators == 1:
 		out = append(out, "liquidator")
-	} else {
+	case c.Liquidators > 1:
 		for i := 0; i < c.Liquidators; i++ {
 			out = append(out, fmt.Sprintf("liquidator%d", i+1))
 		}
@@ -112,7 +113,7 @@ func (w *world) build(ctx context.Context) error {
 	// The reporter must be the deployer, the only account allowed to set the feed.
 	rep := &agent.Base{ID: "oracle", C: w.deployer, M: w.market, Log: w.log, Events: w.events}
 	w.bases = append(w.bases, rep)
-	w.agents = append(w.agents, &agent.Reporter{Base: rep, Truth: w.truth, Every: c.OracleEvery})
+	w.agents = append(w.agents, &agent.Reporter{Base: rep, Truth: w.truth, Every: c.OracleEvery, TWAP: w.market.TWAP})
 
 	if !c.NoArb {
 		b := w.base("arb")
@@ -124,7 +125,7 @@ func (w *world) build(ctx context.Context) error {
 		// exchange price: the channel from on-chain selling to the oracle.
 		add(&agent.Arbitrageur{Base: b, Truth: ref, MinEdge: 0.006, Every: 700 * time.Millisecond, Hedge: ref != nil}, b, 600_000, 300, nil)
 	}
-	for i := 0; i < max(1, c.Liquidators); i++ {
+	for i := 0; i < c.Liquidators; i++ {
 		name := "liquidator"
 		var order *rand.Rand
 		if c.Liquidators > 1 {

@@ -2,7 +2,7 @@
 
 # Contracts compiled into client/artifacts (embedded in the Go SDK, read by pysdk).
 # Add your own contract's name here, then run `make contracts`.
-CONTRACTS := Token AMM Lending FeedOracle AMMOracle
+CONTRACTS := Token AMM Lending FeedOracle AMMOracle TWAPOracle
 
 .PHONY: all build test test-public vet devnet sim contracts forge-test check clean
 

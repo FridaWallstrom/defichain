@@ -90,14 +90,14 @@ func (w *world) writeWorld() (string, error) {
 	}
 	abis := map[string]json.RawMessage{}
 	for _, con := range []client.Contract{client.TokenContract, client.AMMContract, client.LendingContract,
-		client.FeedOracleContract, client.AMMOracleContract} {
+		client.FeedOracleContract, client.AMMOracleContract, client.TWAPOracleContract} {
 		abis[con.Name] = json.RawMessage(con.ABIJSON)
 	}
 	m := w.market
 	wf := worldFile{
 		ChainID: w.net.Genesis.Config.ChainID, RPC: w.net.URLs(), Exchange: fmt.Sprintf("http://127.0.0.1:%d", w.c.ExchangePort),
 		Contracts: map[string]common.Address{"USD": m.USD, "WETH": m.WETH, "AMM": m.Pool, "FeedOracle": m.Feed,
-			"AMMOracle": m.Spot, "Lending": m.Lending, "LendingOracle": m.LendingOracle},
+			"AMMOracle": m.Spot, "TWAPOracle": m.TWAP, "Lending": m.Lending, "LendingOracle": m.LendingOracle},
 		ABIs: abis,
 		Params: map[string]any{"ltv": 0.75, "liquidationThreshold": 0.80, "liquidationBonus": 0.05, "closeFactor": 0.5,
 			"ammFee": 0.003, "durationSeconds": w.c.Duration.Seconds(), "startPrice": w.c.Price},

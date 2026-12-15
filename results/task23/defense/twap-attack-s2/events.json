@@ -1,0 +1,170 @@
+[
+  {
+    "t": 0,
+    "block": 12,
+    "agent": "borrower4",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)",
+    "value": 71000,
+    "data": {
+      "borrow": 71000,
+      "ltv": 0.71
+    }
+  },
+  {
+    "t": 0,
+    "block": 12,
+    "agent": "borrower1",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)",
+    "value": 62000,
+    "data": {
+      "borrow": 62000,
+      "ltv": 0.62
+    }
+  },
+  {
+    "t": 0,
+    "block": 12,
+    "agent": "borrower2",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)",
+    "value": 65000,
+    "data": {
+      "borrow": 65000,
+      "ltv": 0.65
+    }
+  },
+  {
+    "t": 0,
+    "block": 12,
+    "agent": "borrower3",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)",
+    "value": 68000,
+    "data": {
+      "borrow": 68000,
+      "ltv": 0.6799999999999999
+    }
+  },
+  {
+    "t": 0.00088276,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-start",
+    "detail": "attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense/twap-attack-s2/agent-attacker.log)"
+  },
+  {
+    "t": 5.428175443,
+    "block": 13,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 7.647850347,
+    "block": 15,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 22.932809139,
+    "block": 17,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 27.560734613,
+    "block": 19,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 29.169298195,
+    "block": 21,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 32.193819863,
+    "block": 22,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  },
+  {
+    "t": 33.800509753,
+    "block": 24,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 33.970836778,
+    "block": 24,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1739.55 vs ref 2000.00 (gap +14.97%), pnl -891.19",
+    "value": -891.1909769326448,
+    "data": {
+      "gap": 0.149721190296231,
+      "hedgePrice": 2000,
+      "pnl": -891.1909769326448,
+      "usd": -13477.790513999993,
+      "weth": 6.2932997685337
+    }
+  },
+  {
+    "t": 33.983601422,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "attacker exited early: \u003cnil\u003e (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense/twap-attack-s2/agent-attacker.log)"
+  },
+  {
+    "t": 36.497132642,
+    "block": 26,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "sell WETH, pool 2279.01 vs ref 2000.00 (gap -12.24%), pnl +815.37",
+    "value": 815.3744283765554,
+    "data": {
+      "gap": -0.12242757935996276,
+      "hedgePrice": 2000,
+      "pnl": 815.3744283765554,
+      "usd": 13461.464428376406,
+      "weth": -6.323045000000036
+    }
+  },
+  {
+    "t": 36.617642683,
+    "block": 26,
+    "agent": "oracle",
+    "kind": "twap",
+    "detail": "AMM spot observation recorded",
+    "value": 2000
+  }
+]

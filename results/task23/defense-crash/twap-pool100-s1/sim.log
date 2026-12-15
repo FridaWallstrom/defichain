@@ -1,0 +1,73 @@
+11:03:39 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense-crash/twap-pool100-s1/devnet
+11:03:58 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+11:04:13 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+11:04:13 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+11:04:13 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+11:04:13 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+11:04:13 setup done: 10 agents funded
+11:04:15 oracle      price         feed -> 1992.48 (truth now 2005.89)
+11:04:16 noise1      swap          buy WETH ~12659 USD at pool 2000.00
+11:04:16 oracle      twap          AMM spot observation recorded
+11:04:17 arb         arbitrage     sell WETH, pool 2260.79 vs ref 2016.04 (gap -10.83%), pnl +566.05
+11:04:20 oracle      price         feed -> 2028.25 (truth now 2030.35)
+11:04:25 noise1      swap          buy WETH ~11099 USD at pool 2016.38
+11:04:25 oracle      twap          AMM spot observation recorded
+11:04:25 noise2      swap          sell WETH ~14497 USD at pool 2016.38
+11:04:25 arb         arbitrage     buy WETH, pool 2016.38 vs ref 2034.24 (gap +0.89%), pnl -9.17
+11:04:30 noise2      swap          buy WETH ~14643 USD at pool 1954.03
+11:04:30 noise3      swap          sell WETH ~6239 USD at pool 1954.03
+11:04:30 oracle      price         feed -> 2013.24 (truth now 2010.71)
+11:04:30 arb         arbitrage     buy WETH, pool 1954.03 vs ref 2015.15 (gap +3.13%), pnl +31.58
+11:04:30 noise1      swap          sell WETH ~14026 USD at pool 1954.03
+11:04:33 oracle      twap          AMM spot observation recorded
+11:04:33 arb         arbitrage     buy WETH, pool 1892.85 vs ref 2017.29 (gap +6.57%), pnl +109.69
+11:04:38 oracle      price         feed -> 1993.06 (truth now 1866.36)
+11:04:38 noise1      swap          buy WETH ~3841 USD at pool 2017.10
+11:04:38 arb         arbitrage     sell WETH, pool 2017.10 vs ref 1993.06 (gap -1.19%), pnl +129.19
+11:04:38 noise2      swap          sell WETH ~10225 USD at pool 2017.10
+11:04:40 oracle      twap          AMM spot observation recorded
+11:04:40 arb         arbitrage     sell WETH, pool 1871.85 vs ref 1832.55 (gap -2.10%), pnl +66.91
+11:04:44 arb         arbitrage     sell WETH, pool 1832.61 vs ref 1763.31 (gap -3.78%), pnl +7.84
+11:04:44 oracle      price         feed -> 1763.31 (truth now 1646.33)
+11:04:44 noise3      swap          sell WETH ~7594 USD at pool 1832.61
+11:04:53 arb         arbitrage     sell WETH, pool 1634.08 vs ref 1595.45 (gap -2.36%), pnl +329.55
+11:04:53 noise2      swap          buy WETH ~7955 USD at pool 1634.08
+11:04:53 oracle      twap          AMM spot observation recorded
+11:04:56 arb         arbitrage     sell WETH, pool 1740.42 vs ref 1353.86 (gap -22.21%), pnl +2878.27
+11:04:57 oracle      price         feed -> 1345.11 (truth now 1330.49)
+11:04:57 noise1      swap          buy WETH ~10537 USD at pool 1740.42
+11:04:58 oracle      twap          AMM spot observation recorded
+11:04:58 arb         arbitrage     sell WETH, pool 1532.83 vs ref 1334.78 (gap -12.92%), pnl +723.36
+11:05:07 arb         arbitrage     buy WETH, pool 1335.05 vs ref 1351.14 (gap +1.21%), pnl +147.54
+11:05:07 oracle      price         feed -> 1336.58 (truth now 1360.21)
+11:05:07 liquidator  liq-skip      0x91178f: unprofitable (oracle 1725, truth 1360)
+11:05:07 noise3      swap          buy WETH ~3295 USD at pool 1532.83
+11:05:07 noise1      swap          sell WETH ~14284 USD at pool 1335.05
+11:05:07 liquidator  liq-skip      0x91178f: unprofitable (oracle 1725, truth 1361)
+11:05:08 liquidator  liq-skip      0x91178f: unprofitable (oracle 1725, truth 1358)
+11:05:08 oracle      twap          AMM spot observation recorded
+11:05:09 liquidator  liq-skip      0x91178f: unprofitable (oracle 1713, truth 1350)
+11:05:10 liquidator  liq-skip      0x91178f: unprofitable (oracle 1713, truth 1347)
+11:05:10 liquidator  liq-skip      0x91178f: unprofitable (oracle 1713, truth 1345)
+11:05:11 liquidator  liq-skip      0x91178f: unprofitable (oracle 1713, truth 1345)
+11:05:12 liquidator  liq-skip      0x91178f: unprofitable (oracle 1713, truth 1340)
+11:05:12 liquidator  liq-skip      0x91178f: unprofitable (oracle 1713, truth 1338)
+
+==================== report ====================
+height 34, nodes agree: true, longest wait for a block 9s, reorgs 0 (deepest 0 blocks)
+truth 1336.67  oracle 1336.58  pool 1186.70  (max oracle lag 33.0%)
+lending: debt 266015, bad debt 5341 (max 6447), insolvent positions 2
+liquidations 0 (wrongful 0, skipped unprofitable 9), repaid 0, penalty 0
+drawdown: exchange 33.7%, fundamental 33.7% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+arb                 1200000    1005982   -194018   -198999     +4981    0        0  
+liquidator           600000     600000        +0        +0        +0    0        0  
+noise1               400000     326873    -73127    -66333     -6794    0        0  
+noise2               400000     335665    -64335    -66333     +1998    0        0  
+noise3               400000     337289    -62711    -66333     +3622    0        0  
+borrower1            100000      66830    -33170    -33166        -4    0        0  
+borrower2            100000      66830    -33170    -33166        -4    0        0  
+borrower3            100000      66829    -33171    -33166        -4    0        0  
+borrower4            100000      66829    -33171    -33166        -4    0        0  
+11:05:13 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense-crash/twap-pool100-s1 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/defense-crash/twap-pool100-s1)

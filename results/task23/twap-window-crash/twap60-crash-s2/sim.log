@@ -1,0 +1,66 @@
+22:35:08 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-crash/twap60-crash-s2/devnet
+22:35:24 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+22:35:36 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+22:35:36 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+22:35:36 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+22:35:36 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+22:35:36 setup done: 10 agents funded
+22:35:39 noise2      swap          buy WETH ~11077 USD at pool 2000.00
+22:35:39 oracle      price         feed -> 2006.62 (truth now 2004.46)
+22:35:39 oracle      twap          AMM spot observation recorded
+22:35:47 arb         arbitrage     sell WETH, pool 2227.33 vs ref 2004.52 (gap -10.00%), pnl -147.34
+22:35:48 noise3      swap          buy WETH ~14963 USD at pool 2227.33
+22:35:48 oracle      price         feed -> 2005.05 (truth now 2022.74)
+22:35:48 noise1      swap          sell WETH ~6061 USD at pool 2227.33
+22:35:48 noise2      swap          buy WETH ~13629 USD at pool 2227.33
+22:35:48 oracle      twap          AMM spot observation recorded
+22:35:49 arb         arbitrage     sell WETH, pool 2497.19 vs ref 2028.13 (gap -18.78%), pnl +2082.35
+22:35:52 noise2      swap          sell WETH ~6239 USD at pool 2028.73
+22:35:52 oracle      price         feed -> 2032.49 (truth now 2020.20)
+22:35:58 arb         arbitrage     buy WETH, pool 1908.89 vs ref 2026.30 (gap +6.15%), pnl -12.74
+22:35:58 oracle      twap          AMM spot observation recorded
+22:36:00 noise1      swap          buy WETH ~11120 USD at pool 2026.12
+22:36:00 oracle      price         feed -> 1931.42 (truth now 1892.65)
+22:36:00 arb         arbitrage     sell WETH, pool 2026.12 vs ref 1951.21 (gap -3.70%), pnl +169.77
+22:36:12 arb         arbitrage     sell WETH, pool 2176.68 vs ref 1867.76 (gap -14.19%), pnl +2265.91
+22:36:12 noise2      swap          sell WETH ~7594 USD at pool 2176.68
+22:36:12 oracle      twap          AMM spot observation recorded
+22:36:16 oracle      price         feed -> 1551.01 (truth now 1447.72)
+22:36:16 arb         arbitrage     sell WETH, pool 1748.55 vs ref 1562.26 (gap -10.65%), pnl +1242.87
+22:36:17 noise2      swap          buy WETH ~5206 USD at pool 1748.55
+22:36:17 oracle      twap          AMM spot observation recorded
+22:36:21 noise3      swap          buy WETH ~11287 USD at pool 1655.68
+22:36:21 noise1      swap          buy WETH ~7955 USD at pool 1655.68
+22:36:21 arb         arbitrage     sell WETH, pool 1655.68 vs ref 1451.06 (gap -12.36%), pnl +879.53
+22:36:21 oracle      price         feed -> 1452.55 (truth now 1428.39)
+22:36:23 oracle      twap          AMM spot observation recorded
+22:36:23 arb         arbitrage     sell WETH, pool 1796.72 vs ref 1429.84 (gap -20.42%), pnl +2693.02
+22:36:23 noise2      swap          buy WETH ~3295 USD at pool 1796.72
+22:36:26 oracle      price         feed -> 1441.78 (truth now 1435.66)
+22:36:26 arb         arbitrage     sell WETH, pool 1474.81 vs ref 1441.78 (gap -2.24%), pnl -53.76
+22:36:26 noise1      swap          sell WETH ~3606 USD at pool 1474.81
+22:36:27 noise2      swap          buy WETH ~3770 USD at pool 1474.81
+22:36:29 oracle      twap          AMM spot observation recorded
+22:36:34 oracle      price         feed -> 1435.48 (truth now 1432.36)
+22:36:34 arb         arbitrage     sell WETH, pool 1447.18 vs ref 1434.45 (gap -0.88%), pnl +2.16
+22:36:34 noise2      swap          sell WETH ~5927 USD at pool 1447.18
+22:36:34 noise3      swap          buy WETH ~3567 USD at pool 1447.18
+
+==================== report ====================
+height 38, nodes agree: true, longest wait for a block 11s, reorgs 0 (deepest 0 blocks)
+truth 1446.14  oracle 1435.48  pool 1395.10  (max oracle lag 33.1%)
+lending: debt 266015, bad debt 0 (max 0), insolvent positions 0
+liquidations 0 (wrongful 0, skipped unprofitable 0), repaid 0, penalty 0
+drawdown: exchange 28.6%, fundamental 28.6% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+arb                 1200000    1042963   -157037   -166159     +9122    0        0  
+liquidator           600000     600000        +0        +0        +0    0        0  
+noise1               400000     342795    -57205    -55386     -1818    0        0  
+noise2               400000     338514    -61486    -55386     -6100    0        0  
+noise3               400000     338486    -61514    -55386     -6128    0        0  
+borrower1            100000      72303    -27697    -27693        -4    0        0  
+borrower2            100000      72303    -27697    -27693        -4    0        0  
+borrower3            100000      72303    -27697    -27693        -4    0        0  
+borrower4            100000      72303    -27697    -27693        -4    0        0  
+22:36:36 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-crash/twap60-crash-s2 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-window-crash/twap60-crash-s2)

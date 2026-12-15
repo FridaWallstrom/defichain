@@ -1,0 +1,15 @@
+[n1] 22:32:14.370031 miner started
+[n1] 22:32:14.370075 node n1 listening on http://127.0.0.1:26251, genesis 709830..b11246, head 0, 2 peers, mining=true hashrate=200kH/s
+[n1] 22:32:16.093512 mined block 1 9a4a40..43cce2 (canon, 0 txs, gas 0)
+[n1] 22:32:28.953473 mined block 6 dfda57..f60bc2 (canon, 0 txs, gas 0)
+[n1] 22:32:40.899868 mined block 11 238ea2..1edabe (canon, 1 txs, gas 35027)
+[n1] 22:32:56.464258 mined block 17 0273b2..4f9e39 (canon, 0 txs, gas 0)
+[n1] 22:32:56.592698 mined block 18 2be5d5..582d67 (canon, 2 txs, gas 141102)
+[n1] 22:32:57.447523 mined block 20 633a0a..5a9310 (canon, 2 txs, gas 105614)
+[n1] 22:33:10.064312 mined block 24 450834..b05909 (canon, 5 txs, gas 325949)
+[n1] 22:33:13.318629 mined block 25 0d55e4..33d07d (canon, 3 txs, gas 132851)
+[n1] 22:33:14.921725 mined block 26 40c8f2..a5e4d5 (canon, 1 txs, gas 27377)
+[n1] 22:33:26.304516 mined block 27 0f1c0d..94ea57 (canon, 5 txs, gas 325994)
+[n1] 22:33:27.081072 mined block 28 217ba4..80a2e2 (canon, 0 txs, gas 0)
+[n1] 22:33:38.887944 miner stopped
+[n1] 22:33:38.890301 shutting down

@@ -1,0 +1,28 @@
+[n3] 22:40:12.620487 miner started
+[n3] 22:40:12.620542 node n3 listening on http://127.0.0.1:23870, genesis f32e17..9576a0, head 0, 2 peers, mining=true hashrate=200kH/s
+[n3] 22:40:13.524746 mined block 2 dc5e82..3192b3 (canon, 7 txs, gas 3880719)
+[n3] 22:40:18.224037 mined block 4 95bef5..c1c3c4 (canon, 4 txs, gas 233778)
+[n3] 22:40:30.972846 mined block 8 69939d..3c7506 (canon, 0 txs, gas 0)
+[n3] 22:40:38.137548 mined block 11 878489..8baa3b (canon, 4 txs, gas 269617)
+[n3] 22:40:45.928599 mined block 15 eaaaff..49e05e (canon, 2 txs, gas 78678)
+[n3] 22:40:57.454098 mined block 18 32e277..41953b (canon, 2 txs, gas 133434)
+[n3] 22:41:21.639906 mined block 27 387c65..ecd6f2 (canon, 1 txs, gas 32215)
+[n3] 22:41:24.466209 mined block 29 83b052..4c5e36 (canon, 1 txs, gas 86971)
+[n3] 22:41:27.732353 mined block 31 9ddb43..92a1af (canon, 1 txs, gas 32215)
+[n3] 22:41:29.202547 mined block 32 799e0a..0325ec (canon, 0 txs, gas 0)
+[n3] 22:41:30.758433 mined block 34 0ce519..3a800d (canon, 0 txs, gas 0)
+[n3] 22:41:30.784431 mined block 35 707879..321717 (canon, 0 txs, gas 0)
+[n3] 22:41:39.314681 mined block 36 b83638..dac6dd (canon, 1 txs, gas 32215)
+[n3] 22:41:39.709313 mined block 37 5c9160..8bda32 (canon, 0 txs, gas 0)
+[n3] 22:41:49.205364 mined block 40 703b73..970777 (canon, 1 txs, gas 86971)
+[n3] 22:41:49.344840 mined block 41 34e8d1..60a22c (canon, 0 txs, gas 0)
+[n3] 22:42:11.489840 mined block 44 ad25d0..2e6145 (canon, 1 txs, gas 86971)
+[n3] 22:42:20.193010 mined block 47 3e65d8..8471e8 (canon, 2 txs, gas 102814)
+[n3] 22:42:22.056076 mined block 49 800ec7..95385c (canon, 1 txs, gas 86971)
+[n3] 22:42:25.839831 mined block 51 e1477f..e5354c (canon, 0 txs, gas 0)
+[n3] 22:42:29.209521 mined block 52 33e732..a86712 (canon, 1 txs, gas 86971)
+[n3] 22:42:32.183249 mined block 54 9ccfab..bc7a3a (canon, 1 txs, gas 32215)
+[n3] 22:42:41.266587 mined block 60 ddd4cf..79ad0b (canon, 1 txs, gas 86971)
+[n3] 22:42:45.101550 mined block 61 92db3b..a9d4ce (canon, 1 txs, gas 32215)
+[n3] 22:42:49.095047 miner stopped
+[n3] 22:42:49.097094 shutting down

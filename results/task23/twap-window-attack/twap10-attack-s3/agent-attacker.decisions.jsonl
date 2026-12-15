@@ -1,0 +1,1 @@
+{"t": 20.62, "block": 26, "actions": [{"action": "sell_weth", "amount_weth": 7.236605, "why": "push spot below liquidation price"}, {"action": "buy_weth", "amount_usd": 13539.87, "why": "restore the pool"}], "reason": "oracle resisted the spot move", "resisted": true, "hold": 0.0, "p_liq": 1775.0301749999999, "oracle": 2000.0, "pool": 1739.5295637798545, "truth": 2000}

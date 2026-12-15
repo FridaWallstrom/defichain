@@ -1,0 +1,7 @@
+[attacker] 0xDE92dba68d0E3f7e9828aa9e216aD06D425303A4 starting with {'usd': 100000.0, 'weth': 500.0, 'collateral': 0.0, 'debt': 0.0, 'health': inf}
+[attacker] target 0x91178ffF: debt 71001, collateral 50.0, liq price 1775.0; push spot 2000.0 -> 1739.5 with 36.18 WETH; expected gross 7357
+[attacker] oracle after sell: 1739.5 (target 1739.5, spot 1739.5)
+[attacker] liquidated, repaid 35501 USD
+[attacker] restored pool with 67700 USD
+[attacker] attack pnl +6951 USD (before 1100000, after 1106951); spot 2000.8
+[attacker] done (success), net worth 1106951

@@ -1,0 +1,585 @@
+[
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower2",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)",
+    "value": 65000,
+    "data": {
+      "borrow": 65000,
+      "ltv": 0.65
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower3",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)",
+    "value": 68000,
+    "data": {
+      "borrow": 68000,
+      "ltv": 0.6799999999999999
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower1",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)",
+    "value": 62000,
+    "data": {
+      "borrow": 62000,
+      "ltv": 0.62
+    }
+  },
+  {
+    "t": 0,
+    "block": 11,
+    "agent": "borrower4",
+    "kind": "borrow",
+    "detail": "deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)",
+    "value": 71000,
+    "data": {
+      "borrow": 71000,
+      "ltv": 0.71
+    }
+  },
+  {
+    "t": 4.038927797,
+    "block": 12,
+    "agent": "noise2",
+    "kind": "swap",
+    "detail": "sell WETH ~6061 USD at pool 2000.00",
+    "value": 6061.054515934388,
+    "data": {
+      "usd": 6121.741817453878,
+      "weth": -3.030527257967194
+    }
+  },
+  {
+    "t": 4.12855044,
+    "block": 12,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 2000.00 vs ref 2013.37 (gap +0.67%), pnl +11.78",
+    "value": 11.779659692703028,
+    "data": {
+      "gap": 0.006685657995406473,
+      "hedgePrice": 2012.6833882670417,
+      "pnl": 11.779659692703028,
+      "usd": -667.4520689999918,
+      "weth": 0.33747569670038047
+    }
+  },
+  {
+    "t": 4.140598071,
+    "block": 12,
+    "agent": "noise5",
+    "kind": "swap",
+    "detail": "sell WETH ~7610 USD at pool 2000.00",
+    "value": 7610.299880047447,
+    "data": {
+      "usd": 8244.338785791677,
+      "weth": -3.8051499400237234
+    }
+  },
+  {
+    "t": 4.18449585,
+    "block": 12,
+    "agent": "noise4",
+    "kind": "swap",
+    "detail": "buy WETH ~14963 USD at pool 2000.00",
+    "value": 14963.165560818195,
+    "data": {
+      "usd": -14963.165560818195,
+      "weth": 7.014322058909631
+    }
+  },
+  {
+    "t": 4.203054607,
+    "block": 12,
+    "agent": "noise1",
+    "kind": "swap",
+    "detail": "buy WETH ~12659 USD at pool 2000.00",
+    "value": 12659.154070490004,
+    "data": {
+      "usd": -12659.154070490004,
+      "weth": 5.935992269985203
+    }
+  },
+  {
+    "t": 4.222399447,
+    "block": 12,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1996.24 (truth now 2012.68)",
+    "value": 1996.2383414417825,
+    "data": {
+      "price": 1996.2383414417825
+    }
+  },
+  {
+    "t": 6.633151189,
+    "block": 13,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2013.90 (truth now 2018.04)",
+    "value": 2013.902054587203,
+    "data": {
+      "price": 2013.902054587203
+    }
+  },
+  {
+    "t": 6.646283807,
+    "block": 13,
+    "agent": "noise6",
+    "kind": "swap",
+    "detail": "sell WETH ~13008 USD at pool 2286.78",
+    "value": 13008.056198030083,
+    "data": {
+      "usd": 12227.731835373232,
+      "weth": -5.688365625757875
+    }
+  },
+  {
+    "t": 6.649373922,
+    "block": 13,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "sell WETH, pool 2286.78 vs ref 2016.97 (gap -11.80%), pnl -654.28",
+    "value": -654.2834943020301,
+    "data": {
+      "gap": -0.11798593282579012,
+      "hedgePrice": 2018.039631494072,
+      "pnl": -654.2834943020301,
+      "usd": 11576.193009261042,
+      "weth": -6.0605730000000335
+    }
+  },
+  {
+    "t": 11.413720376,
+    "block": 16,
+    "agent": "noise4",
+    "kind": "swap",
+    "detail": "sell WETH ~5027 USD at pool 1805.56",
+    "value": 5026.96761571086,
+    "data": {
+      "usd": 5430.452140959272,
+      "weth": -2.7841593993363762
+    }
+  },
+  {
+    "t": 11.461486561,
+    "block": 16,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2011.98 (truth now 2008.15)",
+    "value": 2011.9778638822434,
+    "data": {
+      "price": 2011.9778638822434
+    }
+  },
+  {
+    "t": 11.585554642,
+    "block": 16,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1805.56 vs ref 2011.09 (gap +11.38%), pnl +519.24",
+    "value": 519.2410536186263,
+    "data": {
+      "gap": 0.11383050634473986,
+      "hedgePrice": 2005.227862952895,
+      "pnl": 519.2410536186263,
+      "usd": -10529.153485000017,
+      "weth": 5.509795042618634
+    }
+  },
+  {
+    "t": 16.025200636,
+    "block": 17,
+    "agent": "noise6",
+    "kind": "swap",
+    "detail": "sell WETH ~10967 USD at pool 1903.25",
+    "value": 10967.335539389265,
+    "data": {
+      "usd": 11332.309634045394,
+      "weth": -5.762429500181406
+    }
+  },
+  {
+    "t": 16.07270885,
+    "block": 17,
+    "agent": "noise5",
+    "kind": "swap",
+    "detail": "buy WETH ~10372 USD at pool 1903.25",
+    "value": 10372.035567520375,
+    "data": {
+      "usd": -10372.035567520375,
+      "weth": 5.216607112063885
+    }
+  },
+  {
+    "t": 16.086911481,
+    "block": 17,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2007.61 (truth now 2006.71)",
+    "value": 2007.6083510292326,
+    "data": {
+      "price": 2007.6083510292326
+    }
+  },
+  {
+    "t": 16.118799748,
+    "block": 17,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1903.25 vs ref 2007.61 (gap +5.48%), pnl +124.57",
+    "value": 124.57100906447599,
+    "data": {
+      "gap": 0.05483246548191411,
+      "hedgePrice": 2006.7057342976445,
+      "pnl": 124.57100906447599,
+      "usd": -5280.732060999959,
+      "weth": 2.6936201844045513
+    }
+  },
+  {
+    "t": 16.166019791,
+    "block": 17,
+    "agent": "noise3",
+    "kind": "swap",
+    "detail": "sell WETH ~6239 USD at pool 1903.25",
+    "value": 6239.4678400434605,
+    "data": {
+      "usd": 6353.414134733477,
+      "weth": -3.2783252976777058
+    }
+  },
+  {
+    "t": 18.644599256,
+    "block": 18,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1862.90 vs ref 2005.42 (gap +7.65%), pnl +258.72",
+    "value": 258.723683560896,
+    "data": {
+      "gap": 0.07650444389449036,
+      "hedgePrice": 2007.5894186716528,
+      "pnl": 258.723683560896,
+      "usd": -7253.598465000046,
+      "weth": 3.741961418351991
+    }
+  },
+  {
+    "t": 18.701633863,
+    "block": 18,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2005.75 (truth now 2007.59)",
+    "value": 2005.7542303555874,
+    "data": {
+      "price": 2005.7542303555874
+    }
+  },
+  {
+    "t": 19.745239129,
+    "block": 20,
+    "agent": "noise1",
+    "kind": "swap",
+    "detail": "buy WETH ~3841 USD at pool 2005.20",
+    "value": 3841.2528925265374,
+    "data": {
+      "usd": -3841.2528925265374,
+      "weth": 1.8740929473797314
+    }
+  },
+  {
+    "t": 19.899540116,
+    "block": 20,
+    "agent": "noise2",
+    "kind": "swap",
+    "detail": "sell WETH ~10225 USD at pool 2005.20",
+    "value": 10225.421347339174,
+    "data": {
+      "usd": 10066.836893049103,
+      "weth": -5.09945701463497
+    }
+  },
+  {
+    "t": 20.511098987,
+    "block": 21,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1997.03 (truth now 2001.10)",
+    "value": 1997.0299654466637,
+    "data": {
+      "price": 1997.0299654466637
+    }
+  },
+  {
+    "t": 24.006844439,
+    "block": 22,
+    "agent": "noise4",
+    "kind": "swap",
+    "detail": "sell WETH ~7597 USD at pool 1882.19",
+    "value": 7596.680147800503,
+    "data": {
+      "usd": 7740.783210990672,
+      "weth": -4.036095585937096
+    }
+  },
+  {
+    "t": 24.088319284,
+    "block": 22,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1882.19 vs ref 2001.19 (gap +6.32%), pnl +143.59",
+    "value": 143.58713837702143,
+    "data": {
+      "gap": 0.06322554462274955,
+      "hedgePrice": 1992.6678848997603,
+      "pnl": 143.58713837702143,
+      "usd": -6045.534408999956,
+      "weth": 3.1059473554412875
+    }
+  },
+  {
+    "t": 24.132789673,
+    "block": 22,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1999.46 (truth now 1992.67)",
+    "value": 1999.4605864077234,
+    "data": {
+      "price": 1999.4605864077234
+    }
+  },
+  {
+    "t": 29.14848578,
+    "block": 23,
+    "agent": "noise6",
+    "kind": "swap",
+    "detail": "buy WETH ~5769 USD at pool 1882.19",
+    "value": 5769.096045096453,
+    "data": {
+      "usd": -5769.096045096453,
+      "weth": 3.0203703746800272
+    }
+  },
+  {
+    "t": 29.15846278,
+    "block": 23,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1991.57 (truth now 1989.85)",
+    "value": 1991.5726304684101,
+    "data": {
+      "price": 1991.5726304684101
+    }
+  },
+  {
+    "t": 29.181798454,
+    "block": 23,
+    "agent": "noise3",
+    "kind": "swap",
+    "detail": "sell WETH ~7594 USD at pool 1849.09",
+    "value": 7593.924406692603,
+    "data": {
+      "usd": 8310.0697367384,
+      "weth": -4.106848936874533
+    }
+  },
+  {
+    "t": 29.224372102,
+    "block": 23,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1849.09 vs ref 1998.46 (gap +8.08%), pnl -197.36",
+    "value": -197.35893152712464,
+    "data": {
+      "gap": 0.08077912392104412,
+      "hedgePrice": 1989.8480450951865,
+      "pnl": -197.35893152712464,
+      "usd": -7624.738948000013,
+      "weth": 3.732636788412549
+    }
+  },
+  {
+    "t": 36.482310889,
+    "block": 25,
+    "agent": "noise6",
+    "kind": "swap",
+    "detail": "buy WETH ~13766 USD at pool 1947.41",
+    "value": 13765.9880704728,
+    "data": {
+      "usd": -13765.9880704728,
+      "weth": 6.8589062373227465
+    }
+  },
+  {
+    "t": 36.500222693,
+    "block": 25,
+    "agent": "noise4",
+    "kind": "swap",
+    "detail": "sell WETH ~10942 USD at pool 1947.41",
+    "value": 10941.733059577731,
+    "data": {
+      "usd": 11349.057548135275,
+      "weth": -5.618605507732416
+    }
+  },
+  {
+    "t": 36.543034365,
+    "block": 25,
+    "agent": "noise3",
+    "kind": "swap",
+    "detail": "buy WETH ~5206 USD at pool 1947.41",
+    "value": 5206.29610946556,
+    "data": {
+      "usd": -5206.29610946556,
+      "weth": 2.6409060522291976
+    }
+  },
+  {
+    "t": 36.578337155,
+    "block": 25,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "buy WETH, pool 1947.41 vs ref 1990.31 (gap +2.20%), pnl -3.49",
+    "value": -3.4889890215668657,
+    "data": {
+      "gap": 0.022028999804521176,
+      "hedgePrice": 1971.4208257077985,
+      "pnl": -3.4889890215668657,
+      "usd": -2164.631449999986,
+      "weth": 1.0962359902039225
+    }
+  },
+  {
+    "t": 36.578999522,
+    "block": 25,
+    "agent": "noise2",
+    "kind": "swap",
+    "detail": "buy WETH ~7955 USD at pool 1947.41",
+    "value": 7954.837237162261,
+    "data": {
+      "usd": -7954.837237162261,
+      "weth": 4.426367611571311
+    }
+  },
+  {
+    "t": 36.601813923,
+    "block": 25,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1988.51 (truth now 1971.88)",
+    "value": 1988.5088862797365,
+    "data": {
+      "price": 1988.5088862797365
+    }
+  },
+  {
+    "t": 36.602140785,
+    "block": 25,
+    "agent": "noise1",
+    "kind": "swap",
+    "detail": "sell WETH ~14920 USD at pool 1947.41",
+    "value": 14919.506136451966,
+    "data": {
+      "usd": 14126.89431124024,
+      "weth": -7.661201282692568
+    }
+  },
+  {
+    "t": 40.419875346,
+    "block": 28,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1976.04 (truth now 1968.24)",
+    "value": 1976.0418127832043,
+    "data": {
+      "price": 1976.0418127832043
+    }
+  },
+  {
+    "t": 40.503076802,
+    "block": 28,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "sell WETH, pool 2017.70 vs ref 1974.03 (gap -2.16%), pnl +23.67",
+    "value": 23.67310197919787,
+    "data": {
+      "gap": -0.021639983393074658,
+      "hedgePrice": 1968.2413136508567,
+      "pnl": 23.67310197919787,
+      "usd": 2182.587792889797,
+      "weth": -1.0968750000000114
+    }
+  },
+  {
+    "t": 43.515290991,
+    "block": 29,
+    "agent": "noise6",
+    "kind": "swap",
+    "detail": "buy WETH ~13557 USD at pool 2017.70",
+    "value": 13557.302345827882,
+    "data": {
+      "usd": -13557.302345827882,
+      "weth": 6.413073718797294
+    }
+  },
+  {
+    "t": 43.590482259,
+    "block": 29,
+    "agent": "noise2",
+    "kind": "swap",
+    "detail": "sell WETH ~3606 USD at pool 2017.70",
+    "value": 3606.129844508095,
+    "data": {
+      "usd": 3580.2420474087758,
+      "weth": -1.7872506165450177
+    }
+  },
+  {
+    "t": 43.61877871,
+    "block": 29,
+    "agent": "noise4",
+    "kind": "swap",
+    "detail": "buy WETH ~3567 USD at pool 2017.70",
+    "value": 3567.110860080845,
+    "data": {
+      "usd": -3567.110860080845,
+      "weth": 1.769911007167698
+    }
+  },
+  {
+    "t": 43.630233197,
+    "block": 29,
+    "agent": "arb",
+    "kind": "arbitrage",
+    "detail": "sell WETH, pool 1974.10 vs ref 1960.56 (gap -0.69%), pnl +100.01",
+    "value": 100.01030635418728,
+    "data": {
+      "gap": -0.006858273262776974,
+      "hedgePrice": 1948.504249065293,
+      "pnl": 100.01030635418728,
+      "usd": 777.1661940148333,
+      "weth": -0.3475260000000162
+    }
+  },
+  {
+    "t": 43.632967057,
+    "block": 29,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 1959.34 (truth now 1948.50)",
+    "value": 1959.3399146040838,
+    "data": {
+      "price": 1959.3399146040838
+    }
+  }
+]

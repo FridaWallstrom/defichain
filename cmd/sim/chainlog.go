@@ -66,6 +66,9 @@ func (w *world) chainEvents(ctx context.Context) ([]chainEvent, error) {
 	}
 	m := w.market
 	addrs := []common.Address{m.Pool, m.Lending, m.Feed}
+	if m.TWAP != (common.Address{}) {
+		addrs = append(addrs, m.TWAP)
+	}
 	var logs []*types.Log
 	for from := uint64(1); from <= head; from += 5000 {
 		to := min(from+4999, head)
@@ -122,6 +125,8 @@ func (w *world) decode(l *types.Log) (chainEvent, bool) {
 		con, names = client.LendingContract, lendingEvents
 	case m.Feed:
 		con, names = client.FeedOracleContract, []string{"PriceUpdated"}
+	case m.TWAP:
+		con, names = client.TWAPOracleContract, []string{"PriceUpdated"}
 	default:
 		return chainEvent{}, false
 	}
@@ -170,6 +175,9 @@ func (w *world) decode(l *types.Log) (chainEvent, bool) {
 			}
 		case "PriceUpdated":
 			e.Kind, e.Actor, e.Price = "oracle", "oracle", f(ev["price"])
+			if l.Address == m.TWAP {
+				e.Actor = "twap"
+			}
 		}
 		return e, true
 	}

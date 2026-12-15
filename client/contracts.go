@@ -80,6 +80,7 @@ var (
 	LendingContract    = mustArtifact("Lending")
 	FeedOracleContract = mustArtifact("FeedOracle")
 	AMMOracleContract  = mustArtifact("AMMOracle")
+	TWAPOracleContract = mustArtifact("TWAPOracle")
 )
 
 // NewContract builds a Contract from an ABI (JSON) and creation bytecode (hex), e.g. the

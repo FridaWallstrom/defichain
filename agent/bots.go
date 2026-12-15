@@ -87,6 +87,9 @@ type Reporter struct {
 	*Base
 	Truth *Truth
 	Every time.Duration
+	// TWAP, if set, is updated after every feed update. The deployer is the reporter for
+	// both oracles, so one loop can keep both fresh.
+	TWAP common.Address
 }
 
 func (r *Reporter) Run(ctx context.Context) {
@@ -96,6 +99,12 @@ func (r *Reporter) Run(ctx context.Context) {
 			continue
 		}
 		r.emitData("price", formatf("feed -> %.2f (truth now %.2f)", p, r.Truth.Price()), p, map[string]float64{"price": p})
+		if r.TWAP != (common.Address{}) {
+			if _, err := r.C.Transact(ctx, client.TWAPOracleContract, r.TWAP, "update"); err != nil {
+				continue
+			}
+			r.emit("twap", "AMM spot observation recorded", p)
+		}
 	}
 }
 

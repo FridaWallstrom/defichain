@@ -1,0 +1,40 @@
+22:36:52 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap10-hold15-s2/devnet
+22:37:00 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+22:37:25 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+22:37:25 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+22:37:25 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+22:37:25 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+22:37:25 setup done: 6 agents funded
+22:37:25 *** agent-start: attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --hold 15 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap10-hold15-s2/agent-attacker.log)
+22:37:29 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:37:31 oracle      twap          AMM spot observation recorded
+22:37:40 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:37:41 oracle      twap          AMM spot observation recorded
+22:37:46 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:37:49 oracle      twap          AMM spot observation recorded
+22:37:54 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:37:58 oracle      twap          AMM spot observation recorded
+22:38:01 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:38:03 oracle      twap          AMM spot observation recorded
+22:38:05 *** agent-exit: attacker exited early: <nil> (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap10-hold15-s2/agent-attacker.log)
+22:38:05 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:38:12 oracle      twap          AMM spot observation recorded
+22:38:15 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:38:19 oracle      twap          AMM spot observation recorded
+22:38:21 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:38:25 oracle      twap          AMM spot observation recorded
+
+==================== report ====================
+height 40, nodes agree: true, longest wait for a block 7s, reorgs 0 (deepest 0 blocks)
+truth 2000.00  oracle 2000.00  pool 2000.81  (max oracle lag 0.0%)
+lending: debt 230515, bad debt 0 (max 0), insolvent positions 0
+liquidations 1 (wrongful 1, skipped unprofitable 0), repaid 35501, penalty 7357
+drawdown: exchange 0.0%, fundamental 0.0% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+borrower1            100000      99996        -4        +0        -4    0        0  
+borrower2            100000      99996        -4        +0        -4    0        0  
+borrower3            100000      99996        -4        +0        -4    0        0  
+borrower4            100000      92640     -7360        +0     -7360    1     7357  
+attacker/external    1100000    1107275     +7275        +0     +7275    0        0  1/3/0/0/0
+22:38:25 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap10-hold15-s2 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap10-hold15-s2)

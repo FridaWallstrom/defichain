@@ -1,0 +1,28 @@
+[n1] 22:40:27.917777 miner started
+[n1] 22:40:27.917826 node n1 listening on http://127.0.0.1:23112, genesis ee2b86..fec543, head 0, 2 peers, mining=true hashrate=200kH/s
+[n1] 22:40:34.556482 mined block 2 62ee31..d1e32d (canon, 4 txs, gas 233778)
+[n1] 22:40:37.223123 mined block 4 8cff77..feadd6 (canon, 2 txs, gas 245310)
+[n1] 22:40:41.867575 mined block 6 65e691..cccfd2 (canon, 6 txs, gas 319992)
+[n1] 22:40:46.034718 mined block 8 d19b62..ece602 (canon, 16 txs, gas 743408)
+[n1] 22:40:55.875550 mined block 10 228546..a6afcb (canon, 4 txs, gas 269617)
+[n1] 22:40:57.305669 mined block 12 4a891e..53e575 (canon, 4 txs, gas 665089)
+[n1] 22:41:06.178065 mined block 16 daacea..3ae730 (canon, 2 txs, gas 133434)
+[n1] 22:41:14.195770 mined block 18 75042a..e7d8e7 (canon, 2 txs, gas 133434)
+[n1] 22:41:14.389141 mined block 19 2393dc..a079f9 (canon, 0 txs, gas 0)
+[n1] 22:41:27.609499 mined block 25 697f7c..4a9857 (canon, 1 txs, gas 86971)
+[n1] 22:41:31.802140 mined block 26 a137be..d4829e (canon, 1 txs, gas 32215)
+[n1] 22:41:34.024412 mined block 27 67adb2..f108a7 (canon, 1 txs, gas 86971)
+[n1] 22:41:46.342004 mined block 31 2e3260..64b504 (canon, 0 txs, gas 0)
+[n1] 22:41:55.415016 mined block 33 14a36d..3e68c3 (canon, 1 txs, gas 32215)
+[n1] 22:41:59.276009 mined block 36 cf6bb9..31c959 (canon, 0 txs, gas 0)
+[n1] 22:42:08.938111 mined block 38 6d0b0c..4f02ac (canon, 1 txs, gas 86971)
+[n1] 22:42:09.091145 mined block 39 08d0e7..746bb6 (canon, 0 txs, gas 0)
+[n1] 22:42:09.464864 mined block 40 85182a..41ae20 (canon, 0 txs, gas 0)
+[n1] 22:42:19.376679 mined block 45 07c65e..bdaebe (canon, 1 txs, gas 32215)
+[n1] 22:42:21.281439 mined block 47 55a62b..202b24 (canon, 1 txs, gas 86971)
+[n1] 22:42:24.292148 mined block 50 7441fa..b87410 (canon, 1 txs, gas 32215)
+[n1] 22:42:50.440528 mined block 59 ae4bab..c52f02 (canon, 1 txs, gas 86971)
+[n1] 22:42:54.660040 mined block 60 77f037..bcd0eb (canon, 1 txs, gas 32215)
+[n1] 22:43:05.365929 mined block 61 58933d..bef452 (canon, 1 txs, gas 86971)
+[n1] 22:43:07.413214 miner stopped
+[n1] 22:43:07.415029 shutting down

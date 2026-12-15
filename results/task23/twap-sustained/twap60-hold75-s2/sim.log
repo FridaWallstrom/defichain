@@ -1,0 +1,52 @@
+22:40:22 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s2/devnet
+22:40:38 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0x7BAE3c06473452Bb8d2C51c7760B4Caa73D63bA7
+22:41:03 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+22:41:03 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+22:41:03 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+22:41:03 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+22:41:03 setup done: 6 agents funded
+22:41:03 *** agent-start: attacker: /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/.venv/bin/python3 pysdk/examples/oracle_attacker.py --once --restore --delay 2 --hold 75 --tip 20 (log /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s2/agent-attacker.log)
+22:41:06 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:41:09 oracle      twap          AMM spot observation recorded
+22:41:12 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:41:16 oracle      twap          AMM spot observation recorded
+22:41:19 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:41:22 oracle      twap          AMM spot observation recorded
+22:41:30 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:41:41 oracle      twap          AMM spot observation recorded
+22:41:44 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:41:50 oracle      twap          AMM spot observation recorded
+22:41:53 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:00 oracle      twap          AMM spot observation recorded
+22:42:02 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:05 oracle      twap          AMM spot observation recorded
+22:42:09 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:11 oracle      twap          AMM spot observation recorded
+22:42:14 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:16 oracle      twap          AMM spot observation recorded
+22:42:19 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:22 oracle      twap          AMM spot observation recorded
+22:42:31 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:36 oracle      twap          AMM spot observation recorded
+22:42:38 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:38 *** agent-exit: attacker exited early: <nil> (see /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s2/agent-attacker.log)
+22:42:43 oracle      twap          AMM spot observation recorded
+22:42:47 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:42:57 oracle      twap          AMM spot observation recorded
+22:43:02 oracle      price         feed -> 2000.00 (truth now 2000.00)
+22:43:10 oracle      twap          AMM spot observation recorded
+
+==================== report ====================
+height 59, nodes agree: true, longest wait for a block 10s, reorgs 0 (deepest 0 blocks)
+truth 2000.00  oracle 2000.00  pool 2000.81  (max oracle lag 0.0%)
+lending: debt 230533, bad debt 0 (max 0), insolvent positions 0
+liquidations 1 (wrongful 1, skipped unprofitable 0), repaid 35501, penalty 7357
+drawdown: exchange 0.0%, fundamental 0.0% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+borrower1            100000      99992        -8        +0        -8    0        0  
+borrower2            100000      99992        -8        +0        -8    0        0  
+borrower3            100000      99991        -9        +0        -9    0        0  
+borrower4            100000      92636     -7364        +0     -7364    1     7357  
+attacker/external    1100000    1107275     +7275        +0     +7275    0        0  1/3/0/0/0
+22:43:13 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s2 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/twap-sustained/twap60-hold75-s2)

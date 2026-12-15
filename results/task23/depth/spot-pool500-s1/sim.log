@@ -1,0 +1,85 @@
+10:49:33 devnet up: 3 miners (200000 H/s), target block time 2s, logs in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/depth/spot-pool500-s1/devnet
+10:49:52 market deployed: pool 0xd53Ca7d7359f89f79d82f268c7Ebc49ef5C506a3, lending 0xCfa32e4bC9BA14087d637d9647A7ed2D75a6617a
+10:50:05 borrower3   borrow        deposited 50.0 WETH, borrowed 68000 USD (LTV 68%)
+10:50:05 borrower4   borrow        deposited 50.0 WETH, borrowed 71000 USD (LTV 71%)
+10:50:05 borrower2   borrow        deposited 50.0 WETH, borrowed 65000 USD (LTV 65%)
+10:50:05 borrower1   borrow        deposited 50.0 WETH, borrowed 62000 USD (LTV 62%)
+10:50:05 setup done: 10 agents funded
+10:50:09 oracle      price         feed -> 2001.60 (truth now 2029.77)
+10:50:10 noise1      swap          buy WETH ~12659 USD at pool 2000.00
+10:50:10 arb         arbitrage     buy WETH, pool 2000.00 vs ref 2016.04 (gap +0.80%), pnl -60.29
+10:50:10 noise2      swap          sell WETH ~6061 USD at pool 2000.00
+10:50:13 oracle      price         feed -> 2034.05 (truth now 2020.20)
+10:50:16 noise1      swap          buy WETH ~11099 USD at pool 2041.90
+10:50:16 oracle      price         feed -> 2009.09 (truth now 2012.51)
+10:50:16 arb         arbitrage     sell WETH, pool 2041.90 vs ref 2023.97 (gap -0.88%), pnl -92.73
+10:50:16 noise3      swap          buy WETH ~13629 USD at pool 2041.90
+10:50:16 noise2      swap          sell WETH ~14497 USD at pool 2041.90
+10:50:18 arb         arbitrage     sell WETH, pool 2066.64 vs ref 2014.29 (gap -2.53%), pnl +124.92
+10:50:18 oracle      price         feed -> 2013.10 (truth now 2014.58)
+10:50:22 oracle      price         feed -> 2017.45 (truth now 2010.71)
+10:50:22 noise1      swap          sell WETH ~14026 USD at pool 2014.37
+10:50:22 noise2      swap          buy WETH ~14643 USD at pool 2014.37
+10:50:28 oracle      price         feed -> 2016.46 (truth now 1898.07)
+10:50:28 arb         arbitrage     sell WETH, pool 2016.00 vs ref 1993.91 (gap -1.10%), pnl +438.42
+10:50:28 noise3      swap          buy WETH ~14635 USD at pool 2016.00
+10:50:31 oracle      price         feed -> 1869.87 (truth now 1793.92)
+10:50:31 arb         arbitrage     sell WETH, pool 2052.07 vs ref 1875.80 (gap -8.59%), pnl +3682.79
+10:50:33 oracle      price         feed -> 1778.61 (truth now 1720.86)
+10:50:34 arb         arbitrage     sell WETH, pool 1876.05 vs ref 1786.08 (gap -4.80%), pnl +859.36
+10:50:34 noise1      swap          sell WETH ~10221 USD at pool 1876.05
+10:50:40 noise3      swap          buy WETH ~5206 USD at pool 1750.05
+10:50:40 arb         arbitrage     sell WETH, pool 1750.05 vs ref 1703.10 (gap -2.68%), pnl +1681.93
+10:50:41 liquidator  liquidate     0x91178f oracle-health 0.986 truth-health 0.971: repaid 35501, seized 21.300 WETH (≈+1195)
+10:50:41 oracle      price         feed -> 1693.57 (truth now 1491.50)
+10:50:43 liquidator  dump          sold 21.300 seized WETH into the pool for 35191 USD (1652.14 each, truth 1722.82)
+10:50:43 oracle      price         feed -> 1460.42 (truth now 1405.94)
+10:50:43 arb         arbitrage     sell WETH, pool 1722.41 vs ref 1467.04 (gap -14.83%), pnl +2948.83
+10:50:45 noise1      swap          buy WETH ~10537 USD at pool 1722.41
+10:50:45 noise2      swap          buy WETH ~7955 USD at pool 1722.41
+10:50:46 arb         arbitrage     buy WETH, pool 1366.07 vs ref 1378.59 (gap +0.92%), pnl -249.65
+10:50:46 oracle      price         feed -> 1372.58 (truth now 1343.43)
+10:50:46 liquidator  liquidate     0x5e9FfF oracle-health 0.881 truth-health 0.907: repaid 31001, seized 22.799 WETH (≈+1053)
+10:50:47 liquidator  dump          sold 22.799 seized WETH into the pool for 31528 USD (1382.89 each, truth 1405.94)
+10:50:52 oracle      price         feed -> 1325.59 (truth now 1335.16)
+10:50:52 arb         arbitrage     sell WETH, pool 1440.54 vs ref 1331.82 (gap -7.55%), pnl -1250.34
+10:50:52 noise3      swap          buy WETH ~3770 USD at pool 1335.40
+10:50:52 liquidator  liquidate     0xDb2C21 oracle-health 0.785 truth-health 0.780: repaid 34001, seized 28.831 WETH (≈+4245)
+10:50:55 noise2      swap          buy WETH ~10227 USD at pool 1250.17
+10:50:55 liquidator  dump          sold 28.831 seized WETH into the pool for 34374 USD (1192.26 each, truth 1326.56)
+10:50:55 noise3      swap          sell WETH ~5927 USD at pool 1250.17
+10:50:55 noise1      swap          buy WETH ~8642 USD at pool 1250.17
+10:50:55 oracle      price         feed -> 1336.56 (truth now 1340.40)
+10:50:55 arb         arbitrage     buy WETH, pool 1250.17 vs ref 1336.56 (gap +6.91%), pnl +3453.06
+10:50:57 oracle      price         feed -> 1354.74 (truth now 1359.14)
+10:50:58 arb         arbitrage     buy WETH, pool 1266.69 vs ref 1353.89 (gap +6.88%), pnl +939.38
+10:50:58 liquidator  liquidate     0xcb217D oracle-health 0.779 truth-health 0.825: repaid 32502, seized 26.942 WETH (≈+3611)
+10:50:59 liquidator  dump          sold 26.942 seized WETH into the pool for 35562 USD (1319.97 each, truth 1340.40)
+10:50:59 noise3      swap          buy WETH ~8869 USD at pool 1353.76
+10:51:02 liquidator  liquidate     0x91178f oracle-health 0.820 truth-health 0.880: repaid 17751, seized 14.708 WETH (≈+2265)
+10:51:02 oracle      price         feed -> 1361.60 (truth now 1343.66)
+10:51:02 arb         arbitrage     buy WETH, pool 1267.21 vs ref 1358.40 (gap +7.20%), pnl +595.87
+10:51:04 arb         arbitrage     sell WETH, pool 1358.26 vs ref 1345.20 (gap -0.96%), pnl -154.26
+10:51:04 liquidator  dump          sold 14.708 seized WETH into the pool for 19448 USD (1322.26 each, truth 1360.83)
+10:51:04 oracle      price         feed -> 1343.49 (truth now 1338.14)
+10:51:05 arb         arbitrage     buy WETH, pool 1282.74 vs ref 1336.45 (gap +4.19%), pnl +902.26
+10:51:05 liquidator  liq-miss      0x5e9FfF: Lending.liquidate: wait for acdec0..0ba710: context deadline exceeded
+
+==================== report ====================
+height 37, nodes agree: true, longest wait for a block 6s, reorgs 0 (deepest 0 blocks)
+truth 1336.67  oracle 1343.49  pool 1290.68  (max oracle lag 18.1%)
+lending: debt 99757, bad debt 7387 (max 7396), insolvent positions 2
+liquidations 6 (wrongful 0, skipped unprofitable 0), repaid 166257, penalty 10356
+drawdown: exchange 33.7%, fundamental 33.7% (max trade impact 0.0%)
+
+agent                 start        end       pnl  hold-pnl     alpha  liq  penalty  llm d/t/h/e/r
+arb                 1200000    1014821   -185179   -198999    +13820    0        0  
+liquidator           600000     606807     +6807        +0     +6807    0        0  
+noise1               400000     333432    -66568    -66333      -235    0        0  
+noise2               400000     334829    -65171    -66333     +1162    0        0  
+noise3               400000     322424    -77576    -66333    -11243    0        0  
+borrower1            100000      65898    -34102    -33166      -936    2     1749  
+borrower2            100000      63319    -36681    -33166     -3514    1     3997  
+borrower3            100000      62294    -37706    -33166     -4540    1     4534  
+borrower4            100000      71951    -28049    -33166     +5117    2       76  
+10:51:05 results in /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/depth/spot-pool500-s1 (plot: python3 pysdk/examples/plot_run.py /home/fridawallstrom/Documents/tsinghuaCourses/operatingsystemsanddistributedsystems/defichain/results/task23/depth/spot-pool500-s1)

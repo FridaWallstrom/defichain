@@ -21,6 +21,7 @@ type Market struct {
 	Pool    common.Address `json:"pool"`
 	Feed    common.Address `json:"feed"`
 	Spot    common.Address `json:"spotOracle"`
+	TWAP    common.Address `json:"twapOracle"`
 	Lending common.Address `json:"lending"`
 	// LendingOracle is whichever oracle the lending market was deployed with.
 	LendingOracle common.Address `json:"lendingOracle"`
@@ -60,7 +61,9 @@ type SetupParams struct {
 	// E.g. for 1e-6 /s (≈3.1% APR) pass big.NewInt(1e12), which is 1e-6 * 1e18.
 	// Cannot use E18(f) for small rates because E18 has 1e-6 resolution and rounds to 0.
 	InterestPerS  *big.Int
-	UseSpotOracle bool // lending reads the AMM spot price instead of the feed (the flawed variant)
+	UseSpotOracle bool   // lending reads the AMM spot price instead of the feed (the flawed variant)
+	UseTWAPOracle bool   // lending reads a time-weighted AMM price (the defense variant)
+	TWAPWindow    uint64 // TWAP averaging window in seconds (0 = 30)
 }
 
 // Setup deploys the contracts from the deployer account, which also becomes the oracle
@@ -68,6 +71,9 @@ type SetupParams struct {
 // back to back without waiting (their addresses follow from the deployer's nonces), so the
 // whole setup takes three or four blocks rather than ten.
 func Setup(ctx context.Context, d *client.Client, p SetupParams) (*Market, error) {
+	if p.UseSpotOracle && p.UseTWAPOracle {
+		return nil, fmt.Errorf("UseSpotOracle and UseTWAPOracle are mutually exclusive")
+	}
 	m := &Market{}
 	var txs []*types.Transaction
 	deploy := func(con client.Contract, args ...any) (common.Address, error) {
@@ -98,9 +104,21 @@ func Setup(ctx context.Context, d *client.Client, p SetupParams) (*Market, error
 	if m.Spot, err = deploy(client.AMMOracleContract, m.Pool); err != nil {
 		return nil, err
 	}
+	if p.UseTWAPOracle {
+		window := p.TWAPWindow
+		if window == 0 {
+			window = 30
+		}
+		if m.TWAP, err = deploy(client.TWAPOracleContract, m.Pool, E18(p.Price), big.NewInt(int64(window))); err != nil {
+			return nil, err
+		}
+	}
 	m.LendingOracle = m.Feed
 	if p.UseSpotOracle {
 		m.LendingOracle = m.Spot
+	}
+	if p.UseTWAPOracle {
+		m.LendingOracle = m.TWAP
 	}
 	rate := p.InterestPerS
 	if rate == nil {

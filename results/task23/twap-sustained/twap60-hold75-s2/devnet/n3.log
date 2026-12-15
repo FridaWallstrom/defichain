@@ -1,0 +1,28 @@
+[n3] 22:40:22.901499 miner started
+[n3] 22:40:22.901542 node n3 listening on http://127.0.0.1:21164, genesis 67bed1..2cf48f, head 0, 2 peers, mining=true hashrate=200kH/s
+[n3] 22:40:38.535619 mined block 6 77414f..f0a9e4 (canon, 0 txs, gas 0)
+[n3] 22:40:38.970115 mined block 7 d5507e..03cfff (canon, 0 txs, gas 0)
+[n3] 22:40:40.587812 mined block 10 91cfb3..7067d4 (canon, 0 txs, gas 0)
+[n3] 22:41:03.484257 mined block 15 f5a87e..ec38aa (canon, 0 txs, gas 0)
+[n3] 22:41:05.179295 mined block 16 4fbbdd..539327 (canon, 0 txs, gas 0)
+[n3] 22:41:06.158189 mined block 17 57b7dd..82b6a7 (canon, 2 txs, gas 78678)
+[n3] 22:41:12.044667 mined block 20 744025..cca854 (canon, 2 txs, gas 78678)
+[n3] 22:41:16.709741 mined block 21 3cfa5a..f8d023 (canon, 2 txs, gas 133434)
+[n3] 22:41:18.680926 mined block 22 2d35a5..df296b (canon, 0 txs, gas 0)
+[n3] 22:41:22.279953 mined block 25 72048e..b6c04b (canon, 1 txs, gas 86971)
+[n3] 22:41:23.094826 mined block 26 94aca8..ab6f01 (canon, 0 txs, gas 0)
+[n3] 22:41:24.609748 mined block 27 816bbc..321c2b (canon, 0 txs, gas 0)
+[n3] 22:41:44.526684 mined block 31 4fb54c..b5e591 (canon, 1 txs, gas 32215)
+[n3] 22:41:50.092619 mined block 33 ef0c04..99c371 (canon, 1 txs, gas 86971)
+[n3] 22:42:00.122129 mined block 35 be482c..536ae4 (canon, 1 txs, gas 86971)
+[n3] 22:42:02.179548 mined block 36 c478e7..7d31b8 (canon, 1 txs, gas 32215)
+[n3] 22:42:07.044387 mined block 40 35c8d5..77aa5e (canon, 0 txs, gas 0)
+[n3] 22:42:13.956003 mined block 45 9932ea..72f075 (canon, 1 txs, gas 32215)
+[n3] 22:42:16.352183 mined block 46 b1ee3e..e220db (canon, 1 txs, gas 86971)
+[n3] 22:42:19.035381 mined block 47 7b8c35..09ee66 (canon, 1 txs, gas 32215)
+[n3] 22:42:36.575618 mined block 51 d83337..cec8a8 (canon, 0 txs, gas 0)
+[n3] 22:42:38.687067 mined block 52 e4d956..1e07ae (canon, 2 txs, gas 102802)
+[n3] 22:42:47.615125 mined block 55 dbdd2c..41d73b (canon, 1 txs, gas 32215)
+[n3] 22:43:10.471842 mined block 59 df50f7..13f876 (canon, 1 txs, gas 86971)
+[n3] 22:43:13.236875 miner stopped
+[n3] 22:43:13.239113 shutting down
