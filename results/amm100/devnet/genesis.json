@@ -8,7 +8,7 @@
     "gasLimit": 30000000,
     "blockReward": "2000000000000000000"
   },
-  "timestamp": 1795878635,
+  "timestamp": 1797400436,
   "difficulty": 1560000,
   "extraData": "defichain devnet",
   "alloc": {

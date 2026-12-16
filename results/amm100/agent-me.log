@@ -4,5 +4,6 @@ selling 100 WETH
   value at start price: 200000.000000 USD
   average fill: 1662.497916 USD/WETH (16.8751% below the start price)
   shortfall: 33750.208438 USD = fee 600.000000 + impact 33150.208438
-  on chain: received 166249.791562448 USD (formula error +0.000000000029)
+  on chain (exact integers): received 166249791562447890611972 wei = 166249.791562448 USD; formula 166249791562447890611972 wei; difference 0 wei
+  float view (display only): received 166249.791562448 USD, float formula error +0.000000000029 USD (float rounding, not exact)
 pool after:  600.000000 WETH / 833750.21 USD (price 1389.58)

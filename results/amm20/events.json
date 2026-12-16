@@ -1,13 +1,24 @@
 [
   {
-    "t": 0.009780574,
+    "t": 0.010104119,
     "block": 0,
     "agent": "sim",
     "kind": "agent-start",
-    "detail": "me: /tmp/opencode/venv/bin/python3 pysdk/examples/amm_cost.py --amount 20 (log results/amm20/agent-me.log)"
+    "detail": "me: .venv/bin/python3 pysdk/examples/amm_cost.py --amount 20 (log results/amm20/agent-me.log)"
   },
   {
-    "t": 1.80650959,
+    "t": 2.009191971,
+    "block": 10,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 8.240005242,
     "block": 12,
     "agent": "oracle",
     "kind": "price",
@@ -18,18 +29,7 @@
     }
   },
   {
-    "t": 12.04689316,
-    "block": 14,
-    "agent": "oracle",
-    "kind": "price",
-    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
-    "value": 2000,
-    "data": {
-      "price": 2000
-    }
-  },
-  {
-    "t": 15.460239676,
+    "t": 11.453874599,
     "block": 15,
     "agent": "oracle",
     "kind": "price",
@@ -40,15 +40,8 @@
     }
   },
   {
-    "t": 16.792979179,
-    "block": 0,
-    "agent": "sim",
-    "kind": "agent-exit",
-    "detail": "me exited early: \u003cnil\u003e (see results/amm20/agent-me.log)"
-  },
-  {
-    "t": 23.093319632,
-    "block": 18,
+    "t": 16.478241499,
+    "block": 17,
     "agent": "oracle",
     "kind": "price",
     "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
@@ -58,8 +51,26 @@
     }
   },
   {
-    "t": 29.923440257,
-    "block": 20,
+    "t": 19.491419688,
+    "block": 19,
+    "agent": "oracle",
+    "kind": "price",
+    "detail": "feed -\u003e 2000.00 (truth now 2000.00)",
+    "value": 2000,
+    "data": {
+      "price": 2000
+    }
+  },
+  {
+    "t": 19.562760342,
+    "block": 0,
+    "agent": "sim",
+    "kind": "agent-exit",
+    "detail": "me exited early: \u003cnil\u003e (see results/amm20/agent-me.log)"
+  },
+  {
+    "t": 29.742162129,
+    "block": 21,
     "agent": "oracle",
     "kind": "price",
     "detail": "feed -\u003e 2000.00 (truth now 2000.00)",

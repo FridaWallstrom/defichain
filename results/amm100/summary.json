@@ -2,7 +2,7 @@
   "config": {
     "miners": 3,
     "hashrate": "200000",
-    "port": 33300,
+    "port": 34300,
     "delay": 0,
     "jitter": 0,
     "drop": 0,
@@ -35,13 +35,15 @@
     "managed": false,
     "managedLTV": 0.68,
     "spotOracle": false,
+    "twapOracle": false,
+    "twapWindow": 30000000000,
     "noArb": true,
     "agents": [
-      "me=/tmp/opencode/venv/bin/python3 pysdk/examples/amm_cost.py --amount 100"
+      "me=.venv/bin/python3 pysdk/examples/amm_cost.py --amount 100"
     ],
     "agentUSD": 100000,
     "agentWETH": 150,
-    "exchangePort": 33399,
+    "exchangePort": 34399,
     "out": "results/amm100"
   },
   "truthEnd": 2000,
@@ -51,15 +53,15 @@
   "badDebtMax": 0,
   "insolventEnd": 0,
   "debtEnd": 0,
-  "chainEvents": 9,
+  "chainEvents": 7,
   "liquidations": 0,
   "wrongfulLiquidations": 0,
   "liqRepaid": 0,
   "liqPenalty": 0,
   "liqSkippedUnprofitable": 0,
   "maxOracleLagPct": 0,
-  "maxBlockGap": 7.0233676150000015,
-  "height": 22,
+  "maxBlockGap": 11.051426424999999,
+  "height": 15,
   "consistentReplicas": true,
   "reorgs": 0,
   "maxReorgDepth": 0,
@@ -107,14 +109,14 @@
   },
   "faults": [
     {
-      "t": 0.001634854,
+      "t": 0.00066239,
       "block": 0,
       "agent": "sim",
       "kind": "agent-start",
-      "detail": "me: /tmp/opencode/venv/bin/python3 pysdk/examples/amm_cost.py --amount 100 (log results/amm100/agent-me.log)"
+      "detail": "me: .venv/bin/python3 pysdk/examples/amm_cost.py --amount 100 (log results/amm100/agent-me.log)"
     },
     {
-      "t": 14.517053588,
+      "t": 24.616937491,
       "block": 0,
       "agent": "sim",
       "kind": "agent-exit",

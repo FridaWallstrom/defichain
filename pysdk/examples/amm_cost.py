@@ -8,15 +8,16 @@ Run it inside a quiet simulation so nobody else touches the pool:
       -agent "me=/tmp/opencode/venv/bin/python3 pysdk/examples/amm_cost.py --amount 20"
 
 Use a fresh simulation for the 100 WETH case (the first sale changes the reserves).
-The script prints the formula's prediction, the actual USD received, and the split
-between the 0.3% fee and price impact.
+The script prints the formula's prediction, an exact integer-level comparison with the
+on-chain result (in wei, since the contract computes in 18-decimal integers), and the
+split between the 0.3% fee and price impact.
 """
 import argparse
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from defichain import World  # noqa: E402
+from defichain import World, to_wei  # noqa: E402
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--amount", type=float, default=20.0, help="WETH to sell")
@@ -44,11 +45,25 @@ print(f"  average fill: {predicted / amount:.6f} USD/WETH "
       f"({(1 - predicted / gross) * 100:.4f}% below the start price)")
 print(f"  shortfall: {gross - predicted:.6f} USD = fee {fee:.6f} + impact {impact:.6f}")
 
-usd_before = w.holdings()["usd"]
+usd_before_i = w.usd.functions.balanceOf(w.address).call()
+usd_before = usd_before_i / 1e18
 w.sell_weth(amount, slippage=0.5)      # generous slippage: a 100 WETH sale moves the price a lot
-usd_after = w.holdings()["usd"]
+usd_after_i = w.usd.functions.balanceOf(w.address).call()
+usd_after = usd_after_i / 1e18
 actual = usd_after - usd_before
-print(f"  on chain: received {actual:.9f} USD (formula error {actual - predicted:+.12f})")
+
+# Exact check: the contract computes getAmountOut in 18-decimal integers. Comparing the
+# balances in wei against the same integer formula is exact; comparing floats is not,
+# because a float cannot represent a 10^5-scale USD balance at wei resolution.
+amount_i = to_wei(amount)
+fee_in = amount_i * 9970
+expected_i = fee_in * r_usd // (r_weth * 10000 + fee_in)
+diff_i = (usd_after_i - usd_before_i) - expected_i
+print(f"  on chain (exact integers): received {usd_after_i - usd_before_i} wei = "
+      f"{(usd_after_i - usd_before_i) / 1e18:.9f} USD; formula {expected_i} wei; "
+      f"difference {diff_i} wei")
+print(f"  float view (display only): received {actual:.9f} USD, "
+      f"float formula error {actual - predicted:+.12f} USD (float rounding, not exact)")
 
 r_weth2, r_usd2 = w.reserves()
 x2, y2 = r_weth2 / 1e18, r_usd2 / 1e18
