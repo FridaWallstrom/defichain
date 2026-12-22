@@ -112,7 +112,21 @@ The `client` package is a general-purpose Go SDK (`client.New(key, urls...)`, `D
 
 ## 7. Integrating a Large Language Model
 
-All examples use the OpenAI-compatible Chat Completions API, configured with three environment variables:
+The built-in Go traders, the managed LLM position and both Python traders call `https://copilot.tencent.com/v2/chat/completions` directly with `hy4std`. Each agent host needs outbound HTTPS and a CodeBuddy JSON file with a `headers` list of `name` and `value` entries including bearer authorization. Mount the file outside the repo. The client reads `HY4_CREDS`, then `CB_CREDS`, then `~/proxy/creds.json` and reloads the file for each request. It does not renew expired tokens. Pure chain nodes need no model credentials. Clear previous mock overrides before running Hy4.
+
+```bash
+unset LLM_BASE_URL LLM_MODEL
+export HY4_CREDS="$HOME/proxy/creds.json"
+go run ./cmd/sim -llm 1 -duration 120s
+python3 pysdk/examples/llm_check.py
+go run ./cmd/sim -duration 120s -agent "llm=python3 pysdk/examples/llm_trader_v2.py"
+```
+
+Hy4 uses high reasoning. The clients send a gzip request and read SSE, accepting only completed answers. Each trader keeps a separate in-memory journal. After `LLM_COMPACT_AFTER` completed rounds (default 32, range 2–256), an extra Hy4 call merges older execution outcomes with the prior summary. The newest eight rounds (half the threshold if smaller) remain verbatim. On failure the trader keeps its previous summary and newest half of the journal. This is a latency and cost setting for repeated decisions. The system prompt, persona, live market snapshot and risk checks stay outside compaction. Logs record `llm-compact` or `llm-compact-error`. Restarting resets memory.
+
+### Optional compatible endpoints
+
+Set `LLM_MODEL=mock` and run `go run ./cmd/mockllm` to opt into offline mode. Setting `LLM_BASE_URL` selects the previous OpenAI-compatible client. The options below apply to that client.
 
 ```bash
 export LLM_BASE_URL=<service URL, ending in /v1>
@@ -123,7 +137,7 @@ export LLM_API_KEY_FILE=$HOME/.llm-key       # the file contains only the key; L
 | Service | Example `LLM_BASE_URL` | Notes |
 |---|---|---|
 | Course-provided endpoint | see course announcements | The TAs will publish the address, available models, and how to obtain a key |
-| Offline mock model | `http://127.0.0.1:28199/v1` (default) | `go run ./cmd/mockllm`, no key needed, random but correctly formatted decisions |
+| Offline mock model | `http://127.0.0.1:28199/v1` | `go run ./cmd/mockllm`, no key needed, random but correctly formatted decisions |
 | Local Ollama | `http://127.0.0.1:11434/v1` | `ollama pull qwen2.5:7b`, free, speed depends on your machine |
 | DeepSeek, Tongyi Qianwen (DashScope), etc. | see each provider's docs | All offer an OpenAI-compatible interface |
 

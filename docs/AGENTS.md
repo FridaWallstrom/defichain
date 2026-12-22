@@ -112,7 +112,21 @@ type Agent interface {
 
 ## 7. 接入大模型
 
-所有示例都使用 OpenAI 兼容的 Chat Completions 接口，用三个环境变量配置：
+内置 Go 交易者、风险管理 Agent 和两个 Python 交易者默认直连 `https://copilot.tencent.com/v2/chat/completions`，模型 ID 为 `hy4std`。每台运行 Agent 的主机都需要 HTTPS 出网权限和自己的 CodeBuddy JSON 凭证文件，其中 `headers` 列表由 `name`、`value` 组成，包含 Bearer 认证。请把文件挂载到仓库外。客户端依次查找 `HY4_CREDS`、`CB_CREDS`、`~/proxy/creds.json`，每次请求都会重新读取文件，令牌过期后需要更新文件。只跑区块链节点的机器无需凭证。使用 Hy4 前清除旧的 mock 设置。
+
+```bash
+unset LLM_BASE_URL LLM_MODEL
+export HY4_CREDS="$HOME/proxy/creds.json"
+go run ./cmd/sim -llm 1 -duration 120s
+python3 pysdk/examples/llm_check.py
+go run ./cmd/sim -duration 120s -agent "llm=python3 pysdk/examples/llm_trader_v2.py"
+```
+
+Hy4 固定使用高推理强度，客户端发送 gzip 请求并读取 SSE，只接受完整回答。每个交易者有独立的内存记录。累计 `LLM_COMPACT_AFTER` 轮（默认 32，可设 2–256）后，额外调用一次 Hy4，将旧记录和上一次摘要合并，原样保留最近 8 轮（最多保留阈值的一半）。摘要失败时保留上次摘要和最新一半记录。此设置用来控制每轮延迟与费用。系统提示词、人设、当前行情和风控检查不参与压缩。日志会记录 `llm-compact` 或 `llm-compact-error`。重启后记忆清空。
+
+### 可选的兼容接口
+
+离线模式需设 `LLM_MODEL=mock` 并运行 `go run ./cmd/mockllm`。显式设置 `LLM_BASE_URL` 会选择原有的 OpenAI 兼容客户端。以下配置仅适用于该客户端。
 
 ```bash
 export LLM_BASE_URL=<服务地址，以 /v1 结尾>
@@ -123,7 +137,7 @@ export LLM_API_KEY_FILE=$HOME/.llm-key       # 文件里只有 key；也可以�
 | 服务 | `LLM_BASE_URL` 示例 | 说明 |
 |---|---|---|
 | 课程提供的端点 | 见课程通知 | 助教会公布地址、可用模型和 key 的领取方式 |
-| 离线假模型 | `http://127.0.0.1:28199/v1`（默认） | `go run ./cmd/mockllm`，不需要 key，随机但格式正确的决策 |
+| 离线假模型 | `http://127.0.0.1:28199/v1` | `go run ./cmd/mockllm`，不需要 key，随机但格式正确的决策 |
 | 本地 Ollama | `http://127.0.0.1:11434/v1` | `ollama pull qwen2.5:7b`，免费，速度取决于你的机器 |
 | DeepSeek、通义千问（DashScope）等 | 见各服务商文档 | 都提供 OpenAI 兼容接口 |
 

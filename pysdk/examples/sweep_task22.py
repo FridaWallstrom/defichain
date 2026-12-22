@@ -8,7 +8,7 @@ Both agents run in the SAME simulation, so they see the same market, blocks and 
 bots. Results go to results/task22/<scenario>-s<seed>/; after the batch, run
 pysdk/examples/analyze_task22.py to build the table and the decision cases.
 
-The LLM endpoint is whatever LLM_BASE_URL/LLM_MODEL/LLM_API_KEY point to. For the offline
+Default: direct Hy4. Set HY4_CREDS to a CodeBuddy credential file. For the offline
 pipeline test:
     go run ./cmd/mockllm -hold 0.2 -garbage 0.05 &
     export LLM_BASE_URL=http://127.0.0.1:28199/v1 LLM_MODEL=mock LLM_API_KEY=none
@@ -62,8 +62,10 @@ def main():
     for s in scenarios:
         if s not in SCENARIOS:
             sys.exit(f"unknown scenario {s!r}; choose from {list(SCENARIOS)}")
-    if "LLM_BASE_URL" not in os.environ:
-        print("note: LLM_BASE_URL is not set; the LLM agent will use the default (mock) endpoint")
+    if not os.getenv("LLM_BASE_URL") and os.getenv("LLM_MODEL") != "mock":
+        # Check credentials before replacing any previous experiment output.
+        subprocess.run([PY, "-B", "-c", "from defichain import LLM; print('model:', LLM().model)"],
+                       cwd=os.path.join(ROOT, "pysdk"), check=True)
 
     jobs = []
     for i, (sd, sc) in enumerate((sd, sc) for sd in seeds for sc in scenarios):
