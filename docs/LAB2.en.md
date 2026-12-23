@@ -4,6 +4,21 @@ Lab 2 of the course "Operating Systems and Distributed Systems".
 
 ---
 
+## New requirements and changes
+
+**Part 2 now requires every group to implement and demonstrate [five capabilities](#system-requirements-for-each-group) on its own chain.** Both the standard route and independent projects must cover token issuance (including a simulated stablecoin), an on-chain exchange, collateralized lending, a price oracle, and a cross-chain bridge. Leveraged trading and perpetual futures are optional.
+
+| Topic | What your group needs to do |
+|---|---|
+| Framework reuse | You may reuse the sample contracts. Identify what you reused and show how it works with your own code. The default simulation has no bridge. Running it or changing parameters alone is insufficient. |
+| [Bridge collaboration](DEFI.en.md#bridges-and-confirmations) | Contact a partner group early. Two groups may build one bridge together to demonstrate an asset transfer between two independent chains. You may share integration test records. Each group explains its contribution. |
+| [Existing tasks](#36-part-2-grading) | The standard route retains the warm-up, the comparison of a rule-based Agent with an LLM Agent, and the research project. You may reuse research results in the demo. For independent projects, present your ideas and work in detail at the demo. If your existing design conflicts with any of the five requirements, you may keep your completed work and explain the differences at the demo and in your report. |
+| [LLM access](AGENTS.en.md#7-integrating-a-large-language-model) | The course does not provide a shared model service, API keys, or credits. You can debug with `mockllm`. For evaluation, use a real model locally or through your own account. If access is difficult, contact the TA privately. |
+| [Submission](#5-submission) | In your report, describe your implementation, reused code, evidence of a cross-chain transfer, and each group's contribution. The 12-page limit on the main text still applies. You can cite existing figures and scripts. |
+| [In-person demos](#52-group-demos) | The instructor and the TA will attend one session in week 17 and one in week 18. **Each group books one slot.** See course announcements for the length of each demo, booking details, and the submission deadline. |
+
+---
+
 ## Objectives
 
 In lecture we covered consensus and consistency. A blockchain puts these problems in the least friendly environment possible: nodes don't trust each other, they join and leave at any time, the network partitions, and anyone can publish a block. Bitcoin and Ethereum (before 2022) reach agreement in this environment with **Proof of Work (PoW)** and the **heaviest-chain rule**, at the cost of offering only **eventual consistency**: a "confirmed" transaction can be undone by a chain reorganization (reorg).
@@ -11,18 +26,18 @@ In lecture we covered consensus and consistency. A blockchain puts these problem
 This lab has two steps:
 
 1. **Implement the core of a PoW blockchain yourself**: mining, difficulty adjustment, header validation, block execution and validation, the transaction pool, fork choice, chain reorganization, and block propagation and sync. The framework provides single-transaction EVM execution (the go-ethereum library), P2P networking, and Ethereum JSON-RPC, so the chain you finish can run Solidity smart contracts directly, and web3.py and Foundry can connect to it.
-2. **Build a small DeFi economy on your own chain and let AI Agents trade in it**: a decentralized exchange (AMM), lending, an oracle, and liquidations; scripted bots and LLM-driven trading Agents compete in it. You will design your own Agent and run experiments around open questions.
+2. **Build a DeFi system and evaluate Agents on your chain.** Each group implements token issuance (including a simulated stablecoin), an on-chain exchange, collateralized lending, a price oracle, and a cross-chain bridge. See the [system requirements](#system-requirements-for-each-group).
 
 ---
 
 ## Environment
 
-Everything runs locally; no server, Docker, or accounts are needed.
+Nodes and the simulator run locally without a server, Docker, or a cloud account.
 
 - **Go 1.26+** (required; an older Go also works, since it downloads the 1.26 toolchain automatically on the first build). If downloads are slow on networks in China, first run `go env -w GOPROXY=https://goproxy.cn,direct`
 - **Python 3.10+ and web3.py** (recommended for Part 2): `pip install -r pysdk/requirements.txt`
 - Optional: [Foundry](https://book.getfoundry.sh) (`forge`/`cast`, for writing and testing Solidity), solc 0.8.24+, Node.js 20+ (ethers.js)
-- The LLM Agent in Part 2 needs an OpenAI-compatible API (the course-provided endpoint, DeepSeek, Qwen, or a local Ollama all work). **You can do most of the development without a key**: `go run ./cmd/mockllm` is an offline fake model
+- For Part 2, use a local model or your own account with an OpenAI-compatible API. The course does not provide a shared model service, API keys, or credits. If access is difficult, contact the TA privately. You can debug with `go run ./cmd/mockllm`. Use a real model for LLM experiments.
 
 Run all commands from the repository root. Windows users can run the `go ...` commands directly in PowerShell (`make` is only a shortcut, not required).
 
@@ -261,7 +276,25 @@ Note 1: The above is the reference implementation and the standard test cases. Y
 
 Part 1 lets you understand a chain from the inside. Part 2 puts you on the user side of the chain, so you can see clearly how an on-chain economic system works, how it goes wrong, and what an AI Agent can do here and what mistakes it makes.
 
-Note 2: As with Note 1, what follows is one possible route through Part 2. You may also choose to do your own research and design. Part 2 is open-ended and interesting ideas are strongly encouraged, but it should involve a comparable amount of work. If you choose your own design, you must additionally submit a written proposal of no more than one page describing your ideas and work, and you should explain it fully to the TA at the final check.
+### System requirements for each group
+
+**As the instructor explained in class, every group must implement the five capabilities below on its own chain.** You may reuse code from the sample contracts and use `cmd/sim` for the warm-up and as a baseline. In your demo, identify the code you reused, explain what you designed and implemented, and show how the components work together. Running the default simulation or changing parameters alone is insufficient. Use simulated assets in local or course test environments only.
+
+| Capability | What to show or explain | Example demonstration |
+|---|---|---|
+| Token issuance, including a simulated stablecoin | Issue different tokens, including a stablecoin. Explain its unit of account, issuance authority, and assumptions about stability. | Show balances and events for minting and transfers. Explain the basis for issuing simulated USD. |
+| On-chain exchange | Execute an on-chain trade and explain pricing and settlement. | Compare balances before and after a swap and show the execution price. |
+| Collateralized lending | Lend against collateral and explain the borrowing limit. | Deposit collateral, borrow, repay, and track the debt. |
+| Price oracle | Supply a price to a protocol. Explain its source and where it is used. | Show how the lending contract uses a quote to determine a borrowing limit. |
+| Cross-chain bridge | Move an asset between two independent chains. Two groups may build one bridge together. | Lock an asset on A, receive the corresponding asset on B, and compare receipts and balances. |
+
+The last column gives examples. Other designs and equivalent evidence are welcome. **Leveraged trading and perpetual futures are optional.**
+
+**Bridge collaboration.** Contact a partner group early to agree on the [bridge interface and confirmation rules](DEFI.en.md#bridges-and-confirmations). Each group presents its own work. Both groups may use the same integration test records. Identify your partner, the interface, and each group's contribution. Contact the TA early if you have planned another way to connect the chains.
+
+**Standard route.** Complete the warm-up, the comparison between a rule-based Agent and an LLM Agent, and the research project in Sections 3.3–3.5. You may use one experiment for both the system demo and the research analysis and refer to the same figures in your report.
+
+**Independent projects.** You may design your own Part 2 project with a comparable workload. Present your ideas and your work in detail at the demo. If your existing design conflicts with any of the five requirements, you may keep the work you have already completed. Explain the specific differences both at the demo and in your report.
 
 ### 3.1 Background: why study "on-chain + Agents"
 
@@ -274,11 +307,11 @@ Note 2: As with Note 1, what follows is one possible route through Part 2. You m
 
 **AI Agents** are starting to read markets, make decisions, and sign and send transactions on their own. This raises new questions: will large models **trade in the same direction** because of similar training data and prompts, amplifying volatility? Can they understand liquidation risk and confirmations? Anyone can write on-chain data (token names, event contents); if it is put straight into a prompt, can it cause **prompt injection**? When a model "hallucinates" a wrong transaction, who catches it?
 
-Experimenting with these questions on a real chain is both expensive and dangerous. This lab gives you a fully controllable sandbox: your own chain, a complete set of DeFi contracts, and a crowd of bots with different behaviors. You can freely tune the network, the market, and the participants, and run experiments repeatedly. For DeFi basics (AMM formulas, lending and liquidation, oracles, MEV), see [DEFI.en.md](DEFI.en.md), **which we recommend reading first**; the full interface for writing Agents is in [AGENTS.en.md](AGENTS.en.md).
+Experimenting with these questions on a real chain is both expensive and dangerous. This lab gives you a fully controllable sandbox: your own chain, sample DeFi contracts for comparison, and a crowd of bots with different behaviors. You can freely tune the network, the market, and the participants, and run experiments repeatedly. For DeFi basics (AMM formulas, lending and liquidation, oracles, MEV), see [DEFI.en.md](DEFI.en.md), **which we recommend reading first**; the full interface for writing Agents is in [AGENTS.en.md](AGENTS.en.md).
 
 ### 3.2 The simulator: a small DeFi economy
 
-`cmd/sim` starts a PoW devnet (using the node you wrote in Part 1), deploys the contracts, and then lets a crowd of Agents trade for a while:
+`cmd/sim` starts a single PoW devnet using your Part 1 nodes, deploys sample contracts, and lets the Agents trade. In this example, **the AMM executes on-chain swaps** and the off-chain exchange simulates the external market. The default simulation has no cross-chain bridge.
 
 | Component | Description |
 |---|---|
@@ -309,7 +342,7 @@ In the report printed at the end of a run, each Agent has `pnl` (profit and loss
 
 Answer briefly in your report (a few sentences, a chart, or some command output per question is enough):
 
-1. **Your chain runs contracts.** Use web3.py, ethers.js, or Foundry to deploy an ERC-20 token on your devnet (you can simply use `contracts/Token.sol`, or write your own), mint, transfer, and read the `Transfer` events. `pysdk/examples/basics.py` is a ready-made starting point.
+1. **Your chain runs contracts.** Use web3.py, ethers.js, or Foundry to deploy an ERC-20 token on your devnet, mint, transfer, and read the `Transfer` events. You can use `contracts/Token.sol` and `pysdk/examples/basics.py` directly for the warm-up. Show your group's issuance rules and implementation in the system demo.
 2. **Understand a simulation.** Run the default scenario once and use `plot_run.py` to plot the three price curves: exchange, oracle, and AMM (by default the lending market uses the oracle price; with `-spot-oracle` it uses the AMM price, and the chart gets an extra line). Explain: why does the AMM price follow the exchange price? Why does the oracle lag? When do the liquidations happen, and why those particular borrowers?
 3. **The cost of an AMM.** How much USD do you get for selling 20 WETH into a pool of 500 WETH / 1,000,000 USD? How much less is that than at a price of 2000, and how much of the difference is fees and how much is price impact? What about selling 100 WETH? Compute it with the formulas in DEFI.en.md first, then verify on chain: in `go run ./cmd/sim -noise 0 -no-arb -borrowers 0 -crash-at 0 -volatility 0 -agent-weth 150 -agent "me=python3 your_script.py"` nobody else touches the pool, so your script can compare the formula against the actual fill using `w.reserves()` and `w.sell_weth(20)`.
 4. **See a reorg with your own eyes.** Start with `go run ./cmd/devnet -easy -mine=false` (`-easy`: very low, nearly constant difficulty, so manual mining completes instantly and every block has about the same weight), then do the following in order in the console:
@@ -324,7 +357,7 @@ Answer briefly in your report (a few sentences, a chart, or some command output 
 
 ### 3.4 Task 2.2: Your first trading Agent (12 points)
 
-Write two Agents and compare them in the same market:
+Compare the following two Agents in the same market. Use a real model for the evaluation. You may run it locally. This task does not require comparing multiple models. See [Section 7 of the Agent guide](AGENTS.en.md#7-integrating-a-large-language-model) for setup.
 
 - **A rule-based Agent**: you can start from `pysdk/examples/momentum.py` (trend following), or design your own (arbitrage between the AMM and the exchange, mean reversion, a leveraged long with automatic deleveraging...). This is your baseline.
 - **An LLM Agent**: start from `pysdk/examples/llm_trader.py`. Its structure is "observe → build prompt → model returns a JSON plan → **code validation** → execute → remember the result". At a minimum, you must improve its observations (what the model gets to see), its prompt, and its validation layer, and explain your reasons.
@@ -364,7 +397,7 @@ Pick **one** of the topics below (or propose your own), pose a question that can
 
 **I. The economics of market making.** Write an LP Agent that adds and removes liquidity in the AMM (the contract already supports `addLiquidity`/`removeLiquidity`), and measure impermanent loss against fee income. Under what volatility and what price paths is providing liquidity worth it?
 
-**J. Your own choice.** New DeFi protocols (stablecoins, prediction markets, auctions), cooperation or competition among multiple Agents, experiments on the PoW mechanism itself... any interesting idea.
+**J. Your own choice.** New DeFi protocols (stablecoin depegging and recovery, prediction markets, auctions), cooperation or competition among multiple Agents, experiments on the PoW mechanism itself... any interesting idea.
 
 **Methodology requirements** (whichever topic you choose):
 
@@ -372,7 +405,7 @@ Pick **one** of the topics below (or propose your own), pose a question that can
 - **At least 3 seeds** per condition; report the mean and the dispersion. With many conditions, consider confidence intervals or significance tests. A single run proves nothing: block timing, transaction ordering, and LLM output are different every time.
 - Change one variable at a time; record the full parameters of every run (they are in `summary.json`) so that others can reproduce it.
 - Report results that don't match your expectations honestly, and try to explain them. **A rigorously designed experiment that concludes "no effect" scores the same as one that finds a significant effect.**
-- Keep costs under control: get the whole pipeline working with `mockllm` first, then switch to a real model; report the total number of calls and the total cost.
+- If your project uses an LLM, we recommend testing the setup with `mockllm` before running experiments with a real model.
 
 ### 3.6 Part 2 grading
 
@@ -391,13 +424,13 @@ Agent PnL is not graded; what is graded is the quality of the design, the experi
 
 ## 4. Part 3: Innovation and Extensions (bonus, up to 10 points)
 
-Optional. Building on Parts 1 and 2, do something you find interesting that involves a reasonable amount of work. Below are some directions and reference caps on points:
+Optional. The following are examples of extensions beyond the core requirements. Identify the additional work separately.
 
 | Direction |
 |---|
 | A different consensus: implement BFT (e.g. Tendermint) or PoS, and run experiments comparing it with PoW on reorgs, block latency, and impact on DeFi |
 | Selfish mining / uncle blocks and GHOST: implement and analyze the revenue (can be combined with Part 2 topic E and taken further) |
-| New DeFi protocols (stablecoins, prediction markets, TWAP oracles, derivatives), with Agent experiments that test their design |
+| Evaluate an extension with Agents, such as a stabilization mechanism beyond basic issuance, a prediction market, a TWAP oracle, or perpetual futures |
 | A block explorer, or a visualization of forks and reorgs (e.g. integrated with Lab 1's DistVis platform) |
 | Node persistence (no chain loss on restart), snapshot sync, light nodes and Merkle proofs |
 | Memory-hard PoW (a simplified Ethash), comparing CPU and memory characteristics |
@@ -415,13 +448,13 @@ Points are awarded based on difficulty, completeness, and depth of analysis. Des
 
 Submit the complete repository on the course platform. The main branch should contain:
 
-- The 7 ★ files you implemented under `chain/` (plus any helper files you created);
-- The code for Parts 2 and 3 (your Agents under `pysdk/`, changes to `cmd/sim` or `agent/`, new contracts, etc.), along with instructions for running them;
-- **The lab report** `report/REPORT.md` (or a PDF, with the main text no longer than 12 pages): the three Part 2 tasks, Part 3 (if any), and a statement of how you used AI tools;
-- Reproduction instructions: the command for every figure and every table (or a `report/reproduce.sh`). Submit only aggregated data (`summary.json`, `runs.csv`, charts), not large raw logs;
+- The 7 ★ files you implemented under `chain/` and any helper files you created.
+- Code for Part 2 and any extensions, with instructions for running it and reproducing your results. For changes on a separate branch under Section 4, give the branch name and run instructions on the main branch.
+- **Lab report** in `report/REPORT.md` or PDF (at most 12 pages of main text). Cover implementation and reuse, bridge evidence and contributions, Part 2 tasks or independent work, any Part 3 work, and AI tool use. Link to code, scripts, and figures to avoid repetition.
+- Commands to reproduce each figure and table, or a `report/reproduce.sh` script. Submit only aggregated data (`summary.json`, `runs.csv`, charts). Leave out large raw logs.
 - (Optional) a demo video.
 
-Before submitting, run `go run ./cmd/labcheck`: it checks whether the framework files have been modified and whether the code compiles, then runs the public tests and gives the score for that part.
+Before submitting, run `go run ./cmd/labcheck` from the repository root to check framework files, build the code, and see your public test score. Add `-quick` to skip the tests.
 
 **Never submit**: API keys (use `LLM_API_KEY_FILE` pointing to a file outside the repository; `.gitignore` already ignores `.llm-key`), private keys for real funds, raw data under `devnet-data/` and `results/`, or compiled binaries. If you accidentally commit a key, deleting the file is not enough (it is still in the Git history): revoke the key with the provider immediately.
 
@@ -433,9 +466,15 @@ Before submitting, run `go run ./cmd/labcheck`: it checks whether the framework 
 | Part 1 hidden tests | 35 |
 | Part 2 warm-up / first Agent / research project | 6 / 12 / 22 |
 | Part 3 innovation and extensions (bonus) | up to 10 |
-| **Total** | **100** |
+| **Sum of listed items** | **90 base, up to 100 including bonus** |
 
-Note that an in-person final check will be held before the end of week 18 of the semester (after the final exam). The TAs will schedule the times, and each group must demo its work to a TA (15 min per group). The final lab grade is a weighted combination of the scores above (mainly for reference) and the demo score (more important).
+The table sums only the listed items. The final lab grade combines these scores with the group demo, which carries more weight.
+
+### 5.2 Group demos
+
+The instructor and the TA will attend two in-person sessions, one in week 17 and one in week 18. **Each group books one slot.**
+
+Show how your group implemented the [five system capabilities](#system-requirements-for-each-group). For example, start by issuing and exchanging your simulated stablecoin. Use a collateralized loan to show how an oracle quote affects the borrowing limit. Then use records from both chains to explain the transfer and each group's contribution.
 
 ---
 
@@ -463,19 +502,16 @@ Check in order: is the chain producing blocks? Does the sender have enough ETH t
 Every devnet restart is a new chain, and MetaMask still remembers the nonce from the old chain. Reset the account in MetaMask under "Settings → Advanced → Clear activity and nonce data".
 
 **Q: The LLM is too expensive / too slow / I don't have a key?**
-During debugging, always use `go run ./cmd/mockllm`. It is offline, free, and instantly returns well-formed random decisions (and occasionally returns invalid JSON on purpose, to test your error handling). For the real experiments, use a cheap model and set a longer decision interval (`llm_trader.py --every 15`), and do one run first to estimate the cost. You can also use Ollama locally (AGENTS.en.md explains how to configure it).
+The course does not distribute API keys or credits. If access is a barrier, contact the TA privately. You can debug offline with `go run ./cmd/mockllm`. Use [a local model or your own account](AGENTS.en.md#7-integrating-a-large-language-model) for experiments. If your provider charges by usage, try a longer decision interval (e.g. `llm_trader.py --every 15`) and estimate the cost with a single run.
 
 **Q: Every decision of my LLM Agent errors out or times out?**
-First run `python3 pysdk/examples/llm_check.py`. The shared model service scales down when nobody is using it, so the first request may take 5–10 minutes; wait until it responds within a few seconds before starting a simulation. An empty answer usually means a reasoning model spent all its tokens on "thinking": the SDK disables thinking by default, and if you turn it on (`LLM_THINKING=on`), set the decision interval to more than a minute (AGENTS.en.md §7).
+First run `python3 pysdk/examples/llm_check.py`. If your provider scales down idle models, the first request may take 5–10 minutes; wait until it responds within a few seconds before starting a simulation. An empty answer usually means a reasoning model spent all its tokens on "thinking": the SDK disables thinking by default, and if you turn it on (`LLM_THINKING=on`), set the decision interval to more than a minute (AGENTS.en.md §7).
 
 **Q: Same `-seed`, but two runs give different results?**
 The seed fixes only the exchange price path and the randomness of the scripted bots. Block timing, transaction ordering, and LLM answers are different every time, so you must repeat runs and look at the statistics.
 
 **Q: I found a bug in the framework?**
 Please contact the TAs with steps to reproduce it.
-
-**Q: On Windows, `-agent "me=python3 ..."` reports that python3 can't be found?**
-On Windows the simulator launches your command with `cmd /C`, and Python is usually called `python`: write `-agent "me=python pysdk/examples/momentum.py"`.
 
 **Q: Can I use languages other than Go for Part 2?**
 Yes. The simulator passes the node address, private key, and contract addresses to your program through environment variables, so any language works (AGENTS.en.md documents the interface); Python and Go simply have ready-made SDKs. Go is recommended.

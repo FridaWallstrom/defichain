@@ -8,6 +8,8 @@ There are two kinds of accounts on-chain: **externally owned accounts** (control
 
 **ERC-20** is the standard interface for token contracts: `balanceOf(address)`, `transfer(recipient, amount)`, `approve(spender, allowance)`, `transferFrom(payer, recipient, amount)`. Token amounts are integers with 18 decimals: 1 USD is `10^18` on-chain.
 
+**Simulated stablecoins.** ERC-20 specifies a token interface. Stability depends on assumptions about issuance, redemption, reserves, or pricing. In the example, the deployer of [Token.sol](../contracts/Token.sol) mints USD, which the simulator uses as its unit of account. The contract has no mechanism to maintain a peg. Explain what your stablecoin tracks, who may issue it, and when your stability assumptions could fail. Use simulated assets only.
+
 **Approve** is a fundamental DeFi action: to let an AMM take USD out of your account, you first `usd.approve(amm, allowance)`, and then the AMM calls `usd.transferFrom(you, amm, amount)` inside `swap`. So every Agent must approve first at the start (the SDK's `approve_all()`). An unlimited allowance (`2^256 − 1`) is convenient, but it also means the entire balance is exposed if the approved contract has a vulnerability — be cautious in the real world.
 
 **Cost of a transaction**: `gasUsed × gasPrice`. This chain has a base fee of 0, so gasPrice is the tip you offer, all of which goes to miners. A transfer is about 21,000 gas, a swap about 70,000–100,000 gas. The higher the tip, the higher the priority miners give to including the transaction (this matters in §6 on MEV).
@@ -91,6 +93,14 @@ Impact on Agents:
 - An Agent that treats seeing a receipt as "done" will misjudge its own position during a reorg.
 - A log filter re-reports events from revoked blocks with `removed: true`; an Agent that processes events must be able to undo them.
 - Waiting for confirmations is safer but slower: the market keeps moving while you wait.
+
+### Bridges and confirmations
+
+Nodes on one chain maintain the same ledger. A bridge connects two independent ledgers. For example, a user locks 10 tokens on chain A. Once the agreed confirmation condition is met, a relayer informs chain B, which issues 10 wrapped tokens to the recipient.
+
+**Before integration**, agree on chain identifiers, assets and units, recipients, event IDs, confirmations, and who relays messages. Agree on how your bridge messages will distinguish the source and destination chains.
+
+**Design questions.** What if the same message arrives twice? If A reorganizes later, are the wrapped tokens on B still fully backed? See the slides for Lecture 9 (L09). The example does not mandate a particular bridge design, a return transfer, or a confirmation count. See the [lab requirements](LAB2.en.md#system-requirements-for-each-group).
 
 ## 8. Glossary
 

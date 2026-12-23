@@ -112,24 +112,26 @@ The `client` package is a general-purpose Go SDK (`client.New(key, urls...)`, `D
 
 ## 7. Integrating a Large Language Model
 
-All examples use the OpenAI-compatible Chat Completions API, configured with three environment variables:
+The course does not provide a shared model service, API keys, or credits. Use a local model or your own account. If access is difficult, contact the TA privately. A single real model is sufficient for Task 2.2. Compare multiple models if your research question calls for it.
+
+The examples use the OpenAI-compatible Chat Completions API. By default they connect to the local `mockllm` server for debugging. **Switch to a real model before evaluation** and check the endpoint and model with `llm_check.py`. For example, you can configure a local Ollama model as follows.
 
 ```bash
-export LLM_BASE_URL=<service URL, ending in /v1>
-export LLM_MODEL=<model name>
-export LLM_API_KEY_FILE=$HOME/.llm-key       # the file contains only the key; LLM_API_KEY also works
+export LLM_BASE_URL=http://127.0.0.1:11434/v1
+export LLM_MODEL=qwen2.5:7b
 ```
+
+For other services, replace the URL and model name. If you need a key, use `export LLM_API_KEY_FILE="$HOME/.llm-key"` to point to a file containing only the key. You can also set `LLM_API_KEY`, which takes precedence if both are set.
 
 | Service | Example `LLM_BASE_URL` | Notes |
 |---|---|---|
-| Course-provided endpoint | see course announcements | The TAs will publish the address, available models, and how to obtain a key |
-| Offline mock model | `http://127.0.0.1:28199/v1` (default) | `go run ./cmd/mockllm`, no key needed, random but correctly formatted decisions |
+| Offline mock model | `http://127.0.0.1:28199/v1` (default) | `go run ./cmd/mockllm` needs no key. It generates random decisions and occasionally returns non-JSON text to test error handling. |
 | Local Ollama | `http://127.0.0.1:11434/v1` | `ollama pull qwen2.5:7b`, free, speed depends on your machine |
 | DeepSeek, Tongyi Qianwen (DashScope), etc. | see each provider's docs | All offer an OpenAI-compatible interface |
 
 **Check the config first**: `python3 pysdk/examples/llm_check.py` sends two test requests using your environment variables and reports where it connected (without revealing the key), how long each took, whether the server accepts JSON mode, and the decision the model returned. Run it before the real simulation:
 
-- A shared inference service often **scales down to zero** when idle; the first request has to wait for the model to reload, which can take 5–10 minutes (we measured 8–10 minutes). `llm_check.py` waits up to 15 minutes by default; once its second request returns within a few seconds, start the simulation — otherwise the first few minutes of decisions will all time out and be counted as errors.
+- Some inference services may **scale down to zero** when idle; the first request has to wait for the model to reload, which can take 5–10 minutes (we measured 8–10 minutes). `llm_check.py` waits up to 15 minutes by default; once its second request returns within a few seconds, start the simulation — otherwise the first few minutes of decisions will all time out and be counted as errors.
 - The latency of the second request is roughly the per-decision latency you can expect; the decision interval (`--every`) should be longer than that.
 
 **Thinking mode**: Reasoning models like Qwen3 and DeepSeek "think" before answering by default. The SDK **disables** thinking by default (sends `chat_template_kwargs` in the request), because a thinking-first model may spend the entire `max_tokens` on thinking and return an empty answer, and a single decision can take tens of seconds to minutes (measured: 0.5–3 s when off, about 10–50 s for DeepSeek and 4–6 min for Qwen3 when on) — the market will not wait for you. To study the effect of thinking on decision quality, set `LLM_THINKING=on` (or `LLM(thinking=True)`): the SDK raises the token limit to 16000 and the per-call timeout to 10 minutes (adjustable via `LLM_TIMEOUT`); if it still runs out of tokens while thinking, it automatically retries once with thinking off. Lengthen the decision interval accordingly. The reasoning trace is in `llm.last_reasoning` (when the server returns it separately) and can also be written to the decision log for analysis. The built-in Go LLM trader waits up to 90 seconds per decision, so thinking mode is not suitable for it.
@@ -137,8 +139,6 @@ export LLM_API_KEY_FILE=$HOME/.llm-key       # the file contains only the key; L
 When the server rejects optional parameters like JSON mode, the SDK automatically retries without them. Any `<think>...</think>` text carried in the response is stripped before parsing. To pass extra parameters to the server, use `LLM_EXTRA_BODY='{"field": value}'`; it is merged into every request.
 
 **Key safety**: Keep the key in a file outside the repository and point `LLM_API_KEY_FILE` at it; do not put it in code, scripts, prompts, logs, or reports; do not `git add` it. If it leaks, revoke it at the provider immediately (deleting the file or the commit does not help: it is still in Git history and in other people's copies).
-
-**Cost**: A single decision's prompt is about 1–2 thousand tokens. Six agents, every 6 seconds, for 2 minutes is 120 calls. First get it working with mockllm, then run a small experiment with the real model, estimate the cost, and only then scale up; state the total number of calls in your report.
 
 ## 8. Designing an LLM Agent
 
