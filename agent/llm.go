@@ -11,33 +11,53 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"sync/atomic"
 	"time"
 )
 
-// LLM is a minimal OpenAI-compatible chat client.
+// LLM uses native CodeBuddy Hy4 or an explicitly configured compatible endpoint.
 type LLM struct {
 	BaseURL string
 	APIKey  string
 	Model   string
-	// Thinking lets reasoning models think before answering. Off by default: deepseek-v4
-	// with thinking often spends the whole token budget reasoning and returns no answer,
-	// and a trading round should not wait a minute for one.
-	Thinking  bool
-	MaxTokens int
-	http      *http.Client
-	plain     bool // send only the standard fields (set after a server rejected the others)
+	// Hy4 always reasons at high effort. Optional on compatible endpoints.
+	Thinking     bool
+	MaxTokens    int
+	http         *http.Client
+	compactAfter int         // completed rounds, zero for a stateless compatible endpoint
+	creds        string      // CodeBuddy header file, only for the native Hy4 transport
+	plain        atomic.Bool // send only the standard fields (set after a server rejected the others)
 }
 
-// NewLLMFromEnv reads LLM_BASE_URL, LLM_MODEL and LLM_API_KEY (or LLM_API_KEY_FILE). The
-// defaults point at cmd/mockllm, the offline stand-in: set the three variables to use a
-// real model (any OpenAI-compatible endpoint).
+// NewLLMFromEnv defaults to direct Hy4. An explicit OpenAI endpoint or
+// LLM_MODEL=mock selects the original compatible client instead.
 func NewLLMFromEnv() (*LLM, error) {
 	l := &LLM{
-		BaseURL:  getenv("LLM_BASE_URL", "http://127.0.0.1:28199/v1"),
-		Model:    getenv("LLM_MODEL", "mock"),
+		BaseURL:  os.Getenv("LLM_BASE_URL"),
+		Model:    os.Getenv("LLM_MODEL"),
 		APIKey:   os.Getenv("LLM_API_KEY"),
 		Thinking: os.Getenv("LLM_THINKING") == "on",
 		http:     &http.Client{Timeout: 120 * time.Second},
+	}
+	if l.BaseURL == "" && l.Model != "mock" {
+		if l.Model != "" && l.Model != "hy4" && l.Model != "hy4std" {
+			return nil, fmt.Errorf("set LLM_BASE_URL for model %q", l.Model)
+		}
+		n, err := compactAfter()
+		if err != nil {
+			return nil, err
+		}
+		l.compactAfter = n
+		if err := l.configureHY4(); err != nil {
+			return nil, err
+		}
+		return l, nil
+	}
+	if l.BaseURL == "" {
+		l.BaseURL = "http://127.0.0.1:28199/v1"
+	}
+	if l.Model == "" {
+		l.Model = "mock"
 	}
 	l.MaxTokens = 1000
 	if l.Thinking {
@@ -72,8 +92,8 @@ type chatMessage struct {
 }
 
 // ChatJSON sends a system and user prompt and decodes the JSON reply into out. Rate-limit
-// and overload errors (429/5xx) are retried with backoff. If a thinking model uses up its
-// budget before answering, the call is repeated once with thinking off.
+// and overload errors (429/5xx) are retried with backoff. Only compatible endpoints may
+// retry without thinking after exhausting the completion budget.
 func (l *LLM) ChatJSON(ctx context.Context, system, user string, out any) (string, error) {
 	thinking := l.Thinking
 	var lastErr error
@@ -86,9 +106,9 @@ func (l *LLM) ChatJSON(ctx context.Context, system, user string, out any) (strin
 			}
 		}
 		content, finish, status, err := l.chat(ctx, system, user, thinking)
-		if err != nil && status == http.StatusBadRequest && !l.plain {
+		if err != nil && status == http.StatusBadRequest && l.creds == "" && !l.plain.Load() {
 			// Some servers reject the optional fields (JSON mode, chat_template_kwargs).
-			l.plain = true
+			l.plain.Store(true)
 			lastErr = err
 			continue
 		}
@@ -107,9 +127,13 @@ func (l *LLM) ChatJSON(ctx context.Context, system, user string, out any) (strin
 			return "", err
 		}
 		content = extractJSON(content)
-		if err := json.Unmarshal([]byte(content), out); err != nil {
-			lastErr = fmt.Errorf("llm: decode %q: %w", truncate(content, 120), err)
+		if !strings.HasPrefix(content, "{") || !json.Valid([]byte(content)) {
+			lastErr = fmt.Errorf("llm: expected a JSON object")
 			continue
+		}
+		if err := json.Unmarshal([]byte(content), out); err != nil {
+			// A type error can leave out partially populated. Never reuse that plan.
+			return "", fmt.Errorf("llm: invalid decision: %w", err)
 		}
 		return content, nil
 	}
@@ -117,16 +141,19 @@ func (l *LLM) ChatJSON(ctx context.Context, system, user string, out any) (strin
 }
 
 func (l *LLM) chat(ctx context.Context, system, user string, thinking bool) (content, finish string, status int, err error) {
+	if l.creds != "" {
+		return l.chatHY4(ctx, system, user)
+	}
 	req := map[string]any{
 		"model":       l.Model,
 		"messages":    []chatMessage{{"system", system}, {"user", user}},
 		"temperature": 0.3,
 		"max_tokens":  l.MaxTokens,
 	}
-	if !l.plain {
+	if !l.plain.Load() {
 		req["response_format"] = map[string]string{"type": "json_object"}
 	}
-	if !thinking && !l.plain {
+	if !thinking && !l.plain.Load() {
 		// vLLM passes these to the chat template; different model families read different keys.
 		req["chat_template_kwargs"] = map[string]any{"thinking": false, "enable_thinking": false}
 	}

@@ -95,7 +95,8 @@ PYTHON=.venv/bin/python3 .venv/bin/python3 pysdk/examples/sweep_task22.py --seed
 .venv/bin/python3 pysdk/examples/analyze_task22.py
 
 # Real model: check the endpoint first, then rerun the same sweep.
-export LLM_BASE_URL=... LLM_MODEL=... LLM_API_KEY_FILE=$HOME/.llm-key
+unset LLM_BASE_URL LLM_MODEL LLM_API_KEY
+export HY4_CREDS=$HOME/proxy/creds.json
 .venv/bin/python3 pysdk/examples/llm_check.py
 PYTHON=.venv/bin/python3 .venv/bin/python3 pysdk/examples/sweep_task22.py --seeds 1,2,3 --parallel 2
 .venv/bin/python3 pysdk/examples/analyze_task22.py

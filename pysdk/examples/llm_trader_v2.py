@@ -18,7 +18,7 @@ Improvements over pysdk/examples/llm_trader.py:
     observation summary are written to agent-<name>.decisions.jsonl.
 
 Run with the simulator, e.g.:
-    go run ./cmd/sim -duration 80s -agent "llm=/tmp/opencode/venv/bin/python3 pysdk/examples/llm_trader_v2.py --every 10"
+    go run ./cmd/sim -duration 80s -agent "llm=python3 pysdk/examples/llm_trader_v2.py --every 10"
 """
 import argparse
 import json
@@ -30,7 +30,7 @@ import time
 from collections import deque
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from defichain import LLM, Reverted, World  # noqa: E402
+from defichain import LLM, Reverted, TradeMemory, World  # noqa: E402
 
 MAX_ACTIONS = 3
 MIN_HEALTH = 1.6          # code refuses borrow/withdraw that would leave health below this
@@ -89,10 +89,11 @@ def health(collateral, debt, price):
 
 
 class Trader:
-    def __init__(self, world: World, llm: LLM):
+    def __init__(self, world: World, llm: LLM, persona=DEFAULT_PERSONA):
+        self.persona = persona
         self.w, self.llm = world, llm
         self.prices = deque(maxlen=16)
-        self.history = deque(maxlen=6)
+        self.history = TradeMemory(llm, window=6)
         self.peak = None
         self.calls = 0
 
@@ -155,12 +156,7 @@ class Trader:
         ]
         if h["debt"] > 0:
             lines.append(f"Liquidation price is about {liq_price:.2f} USD/WETH.")
-        if self.history:
-            lines.append("Recent decisions (price then -> price now):")
-            for x in self.history:
-                change = ref / x["price"] - 1 if x["price"] else 0.0
-                lines.append(f"- block {x['block']}: {x['summary']} -> {x['results']} "
-                             f"(price {x['price']:.1f} -> {ref:.1f}, {change:+.2%})")
+        lines.extend(self.history.lines(ref))
         lines.append("Decide. If there is no clear edge, return an empty action list.")
         return "\n".join(lines)
 
@@ -349,7 +345,7 @@ class Trader:
         p, h, ref = self.observe()
         t0 = time.time()
         try:
-            plan = self.llm.chat_json(SYSTEM, self.prompt(p, h, ref))
+            plan = self.llm.chat_json(SYSTEM + "\n" + self.persona, self.prompt(p, h, ref))
         except Exception as e:
             latency = time.time() - t0
             self.calls += 1
@@ -358,17 +354,21 @@ class Trader:
             return
         latency = time.time() - t0
         self.calls += 1
+        if self.w.time_left() <= 0:
+            return
         if not isinstance(plan, dict):
             plan = {"actions": [], "reason": f"invalid reply type {type(plan).__name__}"}
         reason = str(plan.get("reason", ""))[:300]
         proposed = plan.get("actions")
-        guard = self.safety_override(h, p)
+        # Hy4 can take several blocks to reply. Recheck the guard at execution time.
+        current_h, current_p = self.w.holdings(), self.w.prices()
+        guard = self.safety_override(current_h, current_p)
         if guard:
             actions = [guard]
             notes = [{"why": "safety override: health below 1.45; model plan ignored",
                       "proposed": proposed}]
         else:
-            actions, notes = self.validate(plan, h, p)
+            actions, notes = self.validate(plan, current_h, current_p)
 
         results = []
         for a in actions:
@@ -388,8 +388,7 @@ class Trader:
                             validation=notes, results=results, obs=obs, model=self.llm.model,
                             calls=self.calls, guard=bool(guard))
         summary = json.dumps(actions) if actions else "hold"
-        self.history.append({"block": p["block"], "summary": summary,
-                             "results": "; ".join(results) or "held", "price": ref})
+        self.history.remember(p["block"], ref, h, actions, results)
         print(f"[{self.w.name}] block {p['block']} ({latency:.1f}s) {summary} | {reason} | {results}", flush=True)
 
 
@@ -400,10 +399,10 @@ if __name__ == "__main__":
     ap.add_argument("--persona", default=os.environ.get("AGENT_PERSONA", DEFAULT_PERSONA),
                     help="appended to the system prompt")
     args = ap.parse_args()
+    llm = LLM()
     w = World.from_env()
     w.account.confirmations = 0
     w.approve_all()
-    llm = LLM()
     print(f"[{w.name}] {w.address}, model {llm.model} at {llm.base_url}", flush=True)
-    w.run(Trader(w, llm).step, every=args.every)
+    w.run(Trader(w, llm, args.persona).step, every=args.every)
     print(f"[{w.name}] done after {llm.calls} LLM calls, net worth {w.net_worth():.0f}", flush=True)

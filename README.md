@@ -18,6 +18,18 @@ go run ./cmd/labcheck             # 提交前自检
 go run ./cmd/sim                  # Part 2：DeFi 仿真（需要先完成 Part 1）
 ```
 
+## 用 Hy4 运行交易 Agent
+
+内置 Go 交易者、风险管理 Agent 和两个 Python LLM 交易者默认直连腾讯的 `hy4std`。运行 Agent 的主机需要自己的 CodeBuddy 凭证和 HTTPS 出网权限，单独运行共识节点无需凭证。仿真仍然通过 `-llm`、`-managed` 或 `-agent` 启用 LLM。规则机器人保持原有策略。
+
+```bash
+unset LLM_BASE_URL LLM_MODEL
+export HY4_CREDS="$HOME/proxy/creds.json"   # 远程主机可改成挂载的密钥文件路径
+go run ./cmd/sim -llm 1 -duration 120s
+```
+
+每个交易者独立维护执行记录，默认累计 32 轮后用 Hy4 压缩较早的记录，保留最近 8 轮。配置和离线模式见 [Agent 手册](docs/AGENTS.md#7-接入大模型) 和 [English guide](docs/AGENTS.en.md#7-integrating-a-large-language-model)。
+
 ## 组成
 
 | 目录 | 内容 |

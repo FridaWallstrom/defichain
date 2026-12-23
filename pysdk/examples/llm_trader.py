@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """An LLM trading agent: the starting point for Part 2. Copy it and make it yours.
 
-    go run ./cmd/mockllm &                    # offline stand-in, no API key needed
+    export HY4_CREDS=$HOME/proxy/creds.json   # on the agent host
     go run ./cmd/sim -duration 120s -agent "llm=python3 pysdk/examples/llm_trader.py --every 8"
-
-With a real model (any OpenAI-compatible API):
-    export LLM_BASE_URL=https://api.deepseek.com/v1 LLM_MODEL=deepseek-chat LLM_API_KEY_FILE=~/.llm-key
-    python3 pysdk/examples/llm_check.py       # check the setup and wake the model up first
 
 The loop is observe -> prompt -> decide -> validate -> act -> remember:
   * observe:  prices (pool, oracle, exchange), our holdings, the lending position;
@@ -27,7 +23,7 @@ import time
 from collections import deque
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from defichain import LLM, Reverted, World  # noqa: E402
+from defichain import LLM, Reverted, TradeMemory, World  # noqa: E402
 
 MAX_ACTIONS = 3
 DEFAULT_PERSONA = "You are a careful trader: preserve capital first, keep your health factor above 1.5."
@@ -58,7 +54,7 @@ class Trader:
     def __init__(self, world: World, llm: LLM):
         self.w, self.llm = world, llm
         self.prices = deque(maxlen=12)
-        self.history = deque(maxlen=8)
+        self.history = TradeMemory(llm, window=8)
 
     def observe(self):
         p, h = self.w.prices(), self.w.holdings()
@@ -76,15 +72,16 @@ class Trader:
                  f"Net worth: {h['usd'] + (h['weth'] + h['collateral']) * ref - h['debt']:.0f} USD."]
         if h["debt"] > 0 and h["collateral"] > 0:
             lines.append(f"You are liquidated if the lending price falls below {h['debt'] / (0.8 * h['collateral']):.2f}.")
-        if self.history:
-            lines.append("Your recent decisions and what happened:\n- " + "\n- ".join(self.history))
+        lines.extend(self.history.lines(ref))
         lines.append("What do you do now?")
         return "\n".join(lines)
 
     def validate(self, plan, h, p):
         """Keep only well-formed actions, clamp amounts to what we hold."""
         out = []
-        for a in (plan.get("actions") or [])[:MAX_ACTIONS]:
+        if not isinstance(plan.get("actions"), list):
+            return []
+        for a in plan["actions"][:MAX_ACTIONS]:
             if not isinstance(a, dict):
                 continue
             kind = a.get("action")
@@ -126,7 +123,9 @@ class Trader:
             self.w.log_decision([], f"llm error: {e}", error=True)
             return
         latency = time.time() - t0
-        actions = self.validate(plan, h, p)
+        if self.w.time_left() <= 0:
+            return
+        actions = self.validate(plan, self.w.holdings(), self.w.prices())
         reason = str(plan.get("reason", ""))[:200]
         results = []
         for a in actions:
@@ -139,8 +138,8 @@ class Trader:
         obs = {"exchange": round(ref, 2), "pool": round(p["pool"], 2), "oracle": round(p["oracle"], 2),
                "usd": round(h["usd"], 2), "weth": round(h["weth"], 4), "collateral": round(h["collateral"], 4),
                "debt": round(h["debt"], 2), "health": None if math.isinf(h["health"]) else round(h["health"], 4)}
-        self.w.log_decision(actions, reason, latency=round(latency, 2), results=results, proposed=plan.get("actions"), obs=obs)
-        self.history.append(f"block {p['block']}: {json.dumps(actions) if actions else 'hold'} -> {'; '.join(results) or 'held'}")
+        self.w.log_decision(actions, reason, latency=round(latency, 2), results=results, proposed=plan.get("actions"), obs=obs, model=self.llm.model)
+        self.history.remember(p["block"], ref, h, actions, results)
         print(f"[{self.w.name}] block {p['block']} ({latency:.1f}s) {actions or 'hold'} | {reason}", flush=True)
 
 
@@ -153,9 +152,9 @@ def _num(x):
 
 
 if __name__ == "__main__":
+    llm = LLM()
     w = World.from_env()
     w.approve_all()
-    llm = LLM()
     print(f"[{w.name}] {w.address}, model {llm.model} at {llm.base_url}", flush=True)
     trader = Trader(w, llm)
     w.run(trader.step, every=EVERY)

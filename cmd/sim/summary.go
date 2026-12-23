@@ -165,8 +165,7 @@ func (w *world) summarize(ctx context.Context, events []agent.Event, samples []a
 				r.Holds++
 			case "llm-reverted":
 				r.Reverts++
-			case "llm-invalid", "llm-was-liquidated":
-			default:
+			case "llm-buy_weth", "llm-sell_weth", "llm-deposit", "llm-withdraw", "llm-borrow", "llm-repay":
 				r.Trades++ // an executed action
 			}
 		}

@@ -328,7 +328,7 @@ go run ./cmd/sim                                     # default scenario, 60 seco
 go run ./cmd/sim -out results/run1                   # also write the data to results/run1/
 go run ./cmd/sim -agent "me=python3 pysdk/examples/momentum.py"            # add your Agent
 go run ./cmd/mockllm &                                                      # offline fake model
-go run ./cmd/sim -agent "llm=python3 pysdk/examples/llm_trader.py"         # LLM Agent
+LLM_MODEL=mock go run ./cmd/sim -agent "llm=python3 pysdk/examples/llm_trader.py"         # LLM Agent
 go run ./cmd/sim -miners 4 -delay 800ms -jitter 800ms -confirmations 3     # slow network: frequent forks and reorgs
 ```
 

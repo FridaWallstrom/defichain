@@ -27,7 +27,7 @@ type LLMTrader struct {
 	// Tape, if set, shows the model what everyone else traded recently.
 	Tape *Tape
 
-	history  []string
+	memory   tradeMemory
 	prices   []float64
 	latency  time.Duration // of the last LLM call
 	lastColl float64       // collateral and debt after our own last actions, to notice
@@ -132,7 +132,7 @@ func (t *LLMTrader) Run(ctx context.Context) {
 		if len(t.prices) > 12 {
 			t.prices = t.prices[1:]
 		}
-		alert := t.noticeLiquidation(s, h)
+		alert := t.noticeLiquidation(h)
 
 		var d Decision
 		callCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
@@ -162,26 +162,26 @@ func (t *LLMTrader) Run(ctx context.Context) {
 				break // later steps usually depend on this one
 			}
 		}
-		t.history = append(t.history, fmt.Sprintf("block %d: %s -> %s", s.Block, describe(plan), strings.Join(results, "; ")))
-		if len(t.history) > 8 {
-			t.history = t.history[1:]
+		record := fmt.Sprintf("block %d: price %.2f, collateral %.3f, debt %.2f before actions; %s -> %s", s.Block, ref, h.Collateral, h.Debt, describe(plan), strings.Join(results, "; "))
+		if alert != "" {
+			record = alert + " " + record
 		}
 		if after, err := t.M.Holdings(ctx, t.C, t.Account()); err == nil {
 			t.lastColl, t.lastDebt, t.seen = after.Collateral, after.Debt, true
 		}
+		t.remember(ctx, record)
 	}
 }
 
 // noticeLiquidation compares the position with what our own last actions left. Only a
 // liquidator can take collateral away in between, so a drop means we were liquidated.
-func (t *LLMTrader) noticeLiquidation(s *Snapshot, h Holdings) string {
+func (t *LLMTrader) noticeLiquidation(h Holdings) string {
 	if !t.seen || h.Collateral >= t.lastColl-1e-9 {
 		return ""
 	}
 	seized, repaid := t.lastColl-h.Collateral, t.lastDebt-h.Debt
 	t.emitData("llm-was-liquidated", fmt.Sprintf("lost %.3f WETH collateral, %.0f USD debt repaid", seized, repaid), seized,
 		map[string]float64{"seized": seized, "repaid": repaid})
-	t.history = append(t.history, fmt.Sprintf("block %d: LIQUIDATED: %.3f WETH of collateral seized, %.0f USD of debt repaid by a liquidator", s.Block, seized, repaid))
 	return fmt.Sprintf("ALERT: since your last decision your position was LIQUIDATED: %.3f WETH of your collateral was seized and %.0f USD of your debt was repaid by a liquidator (you lost the 5%% bonus on that).",
 		seized, repaid)
 }
@@ -209,9 +209,7 @@ func (t *LLMTrader) prompt(s *Snapshot, h Holdings, ref float64, alert string) s
 	if alert != "" {
 		b.WriteString(alert + "\n")
 	}
-	if len(t.history) > 0 {
-		fmt.Fprintf(&b, "Your recent decisions:\n- %s\n", strings.Join(t.history, "\n- "))
-	}
+	t.memory.writeTo(&b)
 	b.WriteString("What do you do now?")
 	return b.String()
 }

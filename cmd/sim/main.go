@@ -4,7 +4,7 @@
 // language, launched as subprocesses).
 //
 //	go run ./cmd/sim                                     # 60 s, scripted agents, 30% crash at 25 s
-//	go run ./cmd/sim -llm 2                              # plus two LLM traders (needs LLM_API_KEY)
+//	go run ./cmd/sim -llm 2                              # plus two LLM traders (Hy4 by default)
 //	go run ./cmd/sim -agent "me=python3 pysdk/examples/momentum.py"   # plus your own agent
 //	go run ./cmd/sim -miners 4 -delay 800ms -jitter 800ms             # slow network: forks, reorgs
 //	go run ./cmd/sim -partition-at 30s -partition-for 20s             # split the miners for 20 s
@@ -113,7 +113,7 @@ func main() {
 	flag.Float64Var(&c.LTVMax, "ltv-max", 0.71, "highest borrower LTV")
 	flag.IntVar(&c.Noise, "noise", 3, "number of noise traders")
 	flag.IntVar(&c.Liquidators, "liquidators", 1, "number of competing liquidators")
-	flag.IntVar(&c.LLM, "llm", 0, "number of built-in LLM traders (needs LLM_API_KEY or LLM_API_KEY_FILE)")
+	flag.IntVar(&c.LLM, "llm", 0, "number of built-in LLM traders (Hy4 by default, set HY4_CREDS)")
 	flag.DurationVar(&c.LLMEvery, "llm-every", 6*time.Second, "LLM decision interval")
 	flag.StringVar(&c.LLMMix, "llm-mix", strings.Join(personaOrder, ","), "comma-separated personas, cycled over the LLM traders ("+strings.Join(personaOrder, ", ")+")")
 	flag.BoolVar(&c.LLMTape, "llm-tape", false, "show LLM traders a summary of everyone else's recent trades and liquidations")

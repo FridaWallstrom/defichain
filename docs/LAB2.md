@@ -328,7 +328,7 @@ go run ./cmd/sim                                     # 默认场景，60 秒，�
 go run ./cmd/sim -out results/run1                   # 同时把数据写进 results/run1/
 go run ./cmd/sim -agent "me=python3 pysdk/examples/momentum.py"            # 加入你的 Agent
 go run ./cmd/mockllm &                                                      # 离线假模型
-go run ./cmd/sim -agent "llm=python3 pysdk/examples/llm_trader.py"         # LLM Agent
+LLM_MODEL=mock go run ./cmd/sim -agent "llm=python3 pysdk/examples/llm_trader.py"         # LLM Agent
 go run ./cmd/sim -miners 4 -delay 800ms -jitter 800ms -confirmations 3     # 慢网络：频繁分叉与重组
 ```
 
